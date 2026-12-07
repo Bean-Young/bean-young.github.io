@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="A response-only black-box audit detects benchmark contamination in medical multimodal models through report recovery, clinical verification, and image-report attribution.">
+    <meta name="keywords" content="M3-DETECT, benchmark contamination, medical multimodal models, trustworthy AI, AAAI AISI, 2027">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>M3-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models</title>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-PYVRSFMDRL');
+    </script>
+
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+    <link rel="stylesheet" href="/dard/static/css/bulma.min.css">
+    <link rel="stylesheet" href="/dard/static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="/dard/static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="/dard/static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="/dard/static/css/index.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script defer src="/dard/static/js/fontawesome.all.min.js"></script>
+    <script src="/dard/static/js/bulma-carousel.min.js"></script>
+    <script src="/dard/static/js/bulma-slider.min.js"></script>
+    <script src="/dard/static/js/index.js"></script>
+</head>
+
+<body>
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+        <div class="navbar-brand">
+            <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div class="navbar-menu">
+            <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+                <a class="navbar-item" href="https://bean-young.github.io/" aria-label="Home" title="Home">
+                    <span class="icon"><i class="fas fa-home"></i></span>
+                </a>
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <a class="navbar-link">More Research</a>
+                    <div class="navbar-dropdown">
+                        <a class="navbar-item" href="https://bean-young.github.io/ahudataset/">AHU-Database</a>
+                        <a class="navbar-item" href="https://bean-young.github.io/petahu/">DeepPET</a>
+                        <a class="navbar-item" href="https://bean-young.github.io/emnet/">EM-Net</a>
+                        <a class="navbar-item" href="https://bean-young.github.io/onegout/">OneGout</a>
+                        <a class="navbar-item" href="https://bean-young.github.io/ultrags/">UltraGS</a>
+                        <a class="navbar-item" href="https://bean-young.github.io/conductor/">Conductor</a>
+                        <a class="navbar-item" href="https://bean-young.github.io/easylens/">EasyLens</a>
+                        <a class="navbar-item" href="https://bean-young.github.io/dard/">DARD</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-body">
+            <div class="container is-max-desktop">
+                <div class="columns is-centered">
+                    <div class="column has-text-centered">
+                        <h1 class="title is-1 publication-title">M3-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models</h1>
+                        <div class="is-size-4 publication-authors" style="margin-bottom: 10px;">
+                            <span class="author-block"><strong><em>AAAI AISI, 2027</em></strong></span>
+                        </div>
+                        <div class="is-size-5 publication-authors" style="margin-bottom: 10px;">
+                            <span class="author-block">Yuezhe Yang,</span>
+                            <span class="author-block">Xingbo Dong,</span>
+                            <span class="author-block">Hao Wang,</span>
+                            <span class="author-block">Zhe Jin,</span>
+                            <span class="author-block">Jinman Kim<sup>†</sup>,</span>
+                            <span class="author-block">Lei Bi<sup>†</sup></span>
+                        </div>
+                        <div class="is-size-6 publication-authors" style="margin-bottom: 10px;">
+                            <span class="author-block"><sup>†</sup>Corresponding author</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-four-fifths">
+                    <h2 class="title is-3">Abstract</h2>
+                    <div class="content has-text-justified">
+                        <p id="paper-abstract">Benchmark contamination can overstate the performance of medical multimodal large language models (MLLMs), yet independent evaluators rarely have access to model internals or training corpora. Generated reports alone are difficult to interpret because radiology templates, prompt sensitivity, and language familiarity can all resemble training-data reuse. We present M³-DETECT, a black-box audit that uses only generated responses and organizes the analysis into three layers. Layer 1 measures recovery of distinctive content from a candidate report. Layer 2 tests whether this recovery persists across prompts and remains clinically consistent according to an external labeler. Layer 3 examines whether the signal follows the image–report association using matched, no-image, and clinical-decoy queries together with a controlled correct-versus-shuffled pairing intervention. A reverse query to the image assigned during shuffled training completes the attribution test. Across controlled experiments, preserved image–report pairings produced a repeatable attribution signal. Shuffling suppressed this signal, and querying the image assigned during training restored it. The result was consistent across independent training runs and transferred across models and datasets, while detectability varied with exposure strength and model configuration. With frozen thresholds, the full pipeline yielded no observed false positives on held-out controls.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-four-fifths">
+                    <h2 class="title is-3">Highlights</h2>
+                    <div class="content has-text-justified">
+                        <ul>
+                            <li style="font-weight: bold; font-size: 1.3em;">Audit benchmark contamination using generated responses alone.</li>
+                            <li style="font-weight: bold; font-size: 1.3em;">Combine distinctive report recovery, prompt stability, and clinical consistency.</li>
+                            <li style="font-weight: bold; font-size: 1.3em;">Validate image-report attribution with controlled pairing and reverse queries.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered">
+                <div class="column is-full-width">
+                    <h2 class="title is-3">Method</h2>
+                    <div class="content has-text-centered">
+                        <img src="./static/images/method.jpg" alt="Three-layer M3-DETECT audit and controlled image-report pairing validation" width="100%">
+                        <p class="video-label">Candidate-specific recovery, stable clinical verification, and image-report pair attribution, followed by controlled pairing validation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered">
+                <div class="column is-full-width">
+                    <h2 class="title is-3">Results</h2>
+                    <div class="table-container" style="margin-bottom: 2.5rem;">
+                        <table class="table is-bordered is-striped is-hoverable is-fullwidth has-text-centered is-size-7">
+                            <thead><tr><th>Audit stage</th><th>Exposed cases retained</th><th>Held-out controls retained</th></tr></thead>
+                            <tbody>
+                                <tr><td>Layer 1: report recovery</td><td>36 / 50</td><td>26 / 2,500</td></tr>
+                                <tr><td>Layer 2: graded score</td><td>30 / 50</td><td>6 / 2,500</td></tr>
+                                <tr><td>Clinical hard veto</td><td>27 / 50</td><td>5 / 2,500</td></tr>
+                                <tr><td>Layer 3: final attribution</td><td><strong>23 / 50</strong></td><td><strong>0 / 2,500</strong></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="video-label">Cumulative held-out audit with thresholds frozen on 2,500 separate calibration controls. Layer 1 uses a 1% target false-positive rate; Layers 2 and 3 use 0.1% targets.</p>
+                    </div>
+                    <div class="content has-text-justified">
+                        <p>Across three independently trained MedGemma-1.5 model pairs, mean Layer-3 AUROC was 0.913 with correct image-report pairing and 0.448 with shuffled pairing. Querying the shuffled model with its training-associated image restored mean AUROC to 0.888.</p>
+                        <p>At the frozen end-to-end operating point, the audit retained 23 of 50 exposed cases and no observed false positives among 2,500 held-out controls. Detectability varied across models and exposure budgets; weak-exposure experiments did not support pair attribution. Audit flags prioritize provenance review rather than prove training-set membership.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="BibTeX">
+        <div class="container is-max-desktop content">
+            <h2 class="title">Citation</h2>
+            <pre><code>@inproceedings{yang2027m3detect,
+  title={M3-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models},
+  author={Yang, Yuezhe and Dong, Xingbo and Wang, Hao and Jin, Zhe and Kim, Jinman and Bi, Lei},
+  booktitle={AAAI Conference on Artificial Intelligence, AI for Social Impact Track},
+  year={2027}
+}</code></pre>
+        </div>
+    </section>
+</body>
+</html>
+

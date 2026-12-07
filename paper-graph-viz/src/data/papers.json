@@ -93,7 +93,7 @@
       "scholarTitle": "EasyLens: A Training-Free Plug-and-Play Subtle-Lesion Representation Amplifier for Medical Vision-Language Models",
       "year": 2026,
       "venue": "NeurIPS",
-      "url": "https://arxiv.org/abs/2606.06379",
+      "url": "https://openreview.net/forum?id=a6hNtJbbEt#discussion",
       "projectUrl": "https://bean-young.github.io/easylens/",
       "citations": 0,
       "summary": "A training-free module amplifies subtle lesion cues in frozen medical vision-language models to improve detection.",
@@ -125,13 +125,14 @@
       "scholarTitle": "UltraGS: Real-Time Physically-Decoupled Gaussian Splatting for Ultrasound Novel View Synthesis",
       "year": 2026,
       "venue": "ICME",
-      "url": "https://bean-young.github.io/ultrags/",
+      "url": "https://ieeexplore.ieee.org/abstract/document/11792005",
       "citations": 2,
       "summary": "The first to apply 3DGS to generate new ultrasound perspectives.",
       "summaryZh": "首次将 3DGS 应用于超声新视角生成。",
       "field": "3DGS · Ultrasound",
       "role": "paper",
-      "pillarId": "cat-3d"
+      "pillarId": "cat-3d",
+      "projectUrl": "https://bean-young.github.io/ultrags/"
     },
     {
       "id": "p-vdect",
@@ -177,25 +178,94 @@
       "field": "PET · Low-dose Reconstruction",
       "role": "paper",
       "pillarId": "cat-3d"
+    },
+    {
+      "id": "p-m3detect",
+      "title": "M3-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models",
+      "shortLabel": "M3-DETECT",
+      "scholarTitle": "M3-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models",
+      "year": 2027,
+      "venue": "AAAI AISI",
+      "url": "https://bean-young.github.io/m3-detect/",
+      "projectUrl": "https://bean-young.github.io/m3-detect/",
+      "citations": 0,
+      "summary": "A response-only black-box audit detects benchmark contamination in medical multimodal models through report recovery, clinical verification, and image-report attribution.",
+      "summaryZh": "仅用生成响应，通过报告恢复、临床验证和配对归因审计医学多模态模型的基准污染。",
+      "field": "Medical MLLM · Benchmark Auditing",
+      "role": "paper",
+      "pillarId": "cat-trust"
     }
   ],
   "links": [
-    {"source": "hub-medical", "target": "cat-3d", "type": "similar"},
-    {"source": "hub-medical", "target": "cat-diag", "type": "similar"},
-    {"source": "hub-medical", "target": "cat-trust", "type": "similar"},
-    {"source": "cat-general", "target": "hub-medical", "type": "similar"},
-
-    {"source": "cat-3d", "target": "p-ultrags", "type": "similar"},
-    {"source": "cat-3d", "target": "proj-deeppet", "type": "similar"},
-
-    {"source": "cat-diag", "target": "p-ahu", "type": "similar"},
-    {"source": "cat-diag", "target": "p-emnet", "type": "similar"},
-    {"source": "cat-diag", "target": "p-easylens", "type": "similar"},
-    {"source": "cat-general", "target": "p-dard", "type": "similar"},
-    {"source": "cat-general", "target": "p-conductor", "type": "similar"},
-
-    {"source": "cat-trust", "target": "p-vdect", "type": "similar"},
-
-    {"source": "p-ahu", "target": "p-ultrags", "type": "extends"}
+    {
+      "source": "hub-medical",
+      "target": "cat-3d",
+      "type": "similar"
+    },
+    {
+      "source": "hub-medical",
+      "target": "cat-diag",
+      "type": "similar"
+    },
+    {
+      "source": "hub-medical",
+      "target": "cat-trust",
+      "type": "similar"
+    },
+    {
+      "source": "cat-general",
+      "target": "hub-medical",
+      "type": "similar"
+    },
+    {
+      "source": "cat-3d",
+      "target": "p-ultrags",
+      "type": "similar"
+    },
+    {
+      "source": "cat-3d",
+      "target": "proj-deeppet",
+      "type": "similar"
+    },
+    {
+      "source": "cat-diag",
+      "target": "p-ahu",
+      "type": "similar"
+    },
+    {
+      "source": "cat-diag",
+      "target": "p-emnet",
+      "type": "similar"
+    },
+    {
+      "source": "cat-diag",
+      "target": "p-easylens",
+      "type": "similar"
+    },
+    {
+      "source": "cat-general",
+      "target": "p-dard",
+      "type": "similar"
+    },
+    {
+      "source": "cat-general",
+      "target": "p-conductor",
+      "type": "similar"
+    },
+    {
+      "source": "cat-trust",
+      "target": "p-vdect",
+      "type": "similar"
+    },
+    {
+      "source": "p-ahu",
+      "target": "p-ultrags",
+      "type": "extends"
+    },
+    {
+      "source": "cat-trust",
+      "target": "p-m3detect",
+      "type": "similar"
+    }
   ]
 }

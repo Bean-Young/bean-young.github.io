@@ -54,6 +54,7 @@
                         <a class="navbar-item" href="https://bean-young.github.io/ultrags/">UltraGS</a>
                         <a class="navbar-item" href="https://bean-young.github.io/conductor/">Conductor</a>
                         <a class="navbar-item" href="https://bean-young.github.io/easylens/">EasyLens</a>
+                        <a class="navbar-item" href="https://bean-young.github.io/m3-detect/">M3-DETECT</a>
                     </div>
                 </div>
             </div>
@@ -103,7 +104,7 @@
                 <div class="column is-four-fifths">
                     <h2 class="title is-3">Abstract</h2>
                     <div class="content has-text-justified">
-                        <p>Existing diffusion-based low-light image enhancement methods often require paired training data or lack reliable scene constraints in zero-shot settings, leading to structural inconsistencies and color drift. We present DARD, a zero-shot degradation-aware Retinex-guided diffusion framework. DARD extracts image-specific physical priors with test-time Retinex decomposition, combines them with diffusion predictions using timestep-adaptive frequency fusion, and refines the reverse process with physical-consistency and CLIP-based semantic guidance. Evaluations on real-world low-light benchmarks show strong restoration performance. Enhanced images also improve downstream semantic segmentation, including a 28.10% relative mIoU gain over AGLLDiff on LOLv1.</p>
+                        <p id="paper-abstract">Existing diffusion-based enhancement methods provide strong generative capability for Low-light image enhancement (LLIE), yet they either rely on paired supervision or lack reliable scene constraints in zero-shot settings, often leading to structural inconsistency and color drift. Motivated by conventional Retinex models, which offer physically interpretable priors that can serve as reliable scene constraints yet struggle with mixed degradations in real-world scenarios, we propose DARD, a zero-shot Degradation-Aware Retinex-guided Diffusion framework for LLIE. DARD first extracts image-specific physical priors from the degraded input through a test-time degradation-aware Retinex decomposition, thereby providing reliable structural guidance for zero-shot restoration. It then injects these priors into reverse diffusion through a timestep-adaptive frequency fusion strategy to balance structural anchoring and detail generation. Finally, a guided reverse refinement process with physical consistency and Contrastive Language-Image Pre-training (CLIP)-based semantic guidance is introduced to suppress structural artifacts and semantic drift during sampling. Extensive experiments show that DARD achieves strong distortion and perceptual performance and consistently outperforms existing zero-shot baselines across multiple real-world low-light benchmarks. To further validate the practical utility of our method for downstream applications, we evaluated its impact on semantic segmentation. Experiments demonstrate that images enhanced by DARD achieve a 28.10% relative improvement in mIoU over AGLLDiff.</p>
                     </div>
                 </div>
             </div>
@@ -191,6 +192,7 @@
   author={Cai, Wenjie and Yang, Yuezhe and Xia, Jianyang and Dong, Xingbo and Jin, Zhe},
   journal={IEEE Transactions on Circuits and Systems for Video Technology},
   year={2026},
+  doi={10.1109/TCSVT.2026.3735712},
   url={https://ieeexplore.ieee.org/abstract/document/11701592}
 }</code></pre>
         </div>
