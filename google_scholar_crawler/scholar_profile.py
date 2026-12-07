@@ -137,7 +137,8 @@ def parse_serpapi_profile(payload, author_id):
         title = article.get('title', '').strip()
         if not title:
             continue
-        count = number(str((article.get('cited_by') or {}).get('value', 0)))
+        raw_count = (article.get('cited_by') or {}).get('value')
+        count = 0 if raw_count is None else number(str(raw_count))
         author['publications'][article.get('citation_id') or title] = {
             'bib': {'title': title}, 'num_citations': count}
     author['publications_complete'] = not bool((payload.get('serpapi_pagination') or {}).get('next'))

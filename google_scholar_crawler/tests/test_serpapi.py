@@ -36,6 +36,11 @@ class SerpApiTests(unittest.TestCase):
         payload['cited_by']['table'][0]['citations']['all'] = 0
         self.assertEqual(parse_serpapi_profile(payload, 'SBZ_9bAAAAAJ')['citedby'], 0)
 
+    def test_uncited_article_null_counts_are_zero(self):
+        payload = copy.deepcopy(PAYLOAD)
+        payload['articles'][0]['cited_by']['value'] = None
+        self.assertEqual(parse_serpapi_profile(payload, 'SBZ_9bAAAAAJ')['publications']['id:paper']['num_citations'], 0)
+
     def test_invalid_or_wrong_author_is_rejected(self):
         for payload in [{'error': 'invalid key'}, {**PAYLOAD, 'cited_by': {}},
                         {**PAYLOAD, 'search_parameters': {'author_id': 'other'}}]:
