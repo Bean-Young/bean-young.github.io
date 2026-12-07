@@ -2,12 +2,7 @@ import json
 import os
 import re
 from pathlib import Path
-import time
 
-from scholarly import scholarly
-
-RETRY_DELAYS = (10, 30)
-scholarly.set_timeout(20)
 
 
 def normalize_title(text: str) -> str:
@@ -17,41 +12,23 @@ def normalize_title(text: str) -> str:
 
 
 def load_author_publications(author_id: str) -> dict[str, int]:
-    last_error = None
-    for attempt in range(len(RETRY_DELAYS) + 1):
-        try:
-            author = scholarly.search_author_id(author_id)
-            scholarly.fill(author, sections=["publications"])
-            break
-        except Exception as exc:
-            last_error = exc
-            if attempt < len(RETRY_DELAYS):
-                delay = RETRY_DELAYS[attempt]
-                print(
-                    f"Google Scholar publication request failed ({exc!r}); "
-                    f"retrying in {delay}s.",
-                    flush=True,
-                )
-                time.sleep(delay)
-    else:
-        raise RuntimeError(
-            "Google Scholar publication data is temporarily unavailable."
-        ) from last_error
-
-    pubs = author.get("publications") or []
-
-    by_title: dict[str, int] = {}
-    for pub in pubs:
-        title = (pub.get("bib") or {}).get("title") or ""
-        citedby = int(pub.get("num_citations") or pub.get("citedby") or 0)
-        key = normalize_title(title)
+    results = Path(__file__).resolve().parent / "results"
+    status = json.loads((results / "gs_update_status.json").read_text(encoding="utf-8"))
+    author = json.loads((results / "gs_data.json").read_text(encoding="utf-8"))
+    if (status.get("status") != "ok" or author.get("scholar_id") != author_id
+            or status.get("last_success") != author.get("updated")):
+        raise RuntimeError("No fresh, matching Scholar profile is available.")
+    pubs = author.get("publications") or {}
+    by_title = {}
+    for pub in pubs.values():
+        key = normalize_title((pub.get("bib") or {}).get("title") or "")
         if key:
-            by_title[key] = max(by_title.get(key, 0), citedby)
+            by_title[key] = max(by_title.get(key, 0), int(pub.get("num_citations", 0)))
     return by_title
 
 
 def main() -> None:
-    author_id = os.environ.get("GOOGLE_SCHOLAR_ID")
+    author_id = os.environ.get("GOOGLE_SCHOLAR_ID") or "SBZ_9bAAAAAJ"
     if not author_id:
         raise RuntimeError("GOOGLE_SCHOLAR_ID is required.")
 
@@ -101,6 +78,7 @@ def main() -> None:
     with result_path.open("w", encoding="utf-8") as f:
         json.dump(
             {
+                "updated_at": json.loads((out_dir / "gs_data.json").read_text(encoding="utf-8"))["updated"],
                 "updated_count": len(updated),
                 "updated": updated,
                 "unmatched": unmatched,

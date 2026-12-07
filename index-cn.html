@@ -1100,13 +1100,13 @@ layout: null
             <!-- 引用和星标在页面内渲染，避免 shields endpoint 偶发错误。 -->
             <div class="profile-stat-badges mt-3" aria-label="谷歌学术引用与 GitHub 星标总和">
               <a href="https://scholar.google.com/citations?user=SBZ_9bAAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-                <span class="profile-stat-badge" data-stat-url="https://cdn.jsdelivr.net/gh/Bean-Young/bean-young.github.io@google-scholar-stats/gs_data_shieldsio.json" data-stat-fallback="37">
+                <span class="profile-stat-badge" data-stat-url="https://raw.githubusercontent.com/Bean-Young/bean-young.github.io/google-scholar-stats/gs_data_shieldsio.json" data-stat-fallback="51">
                   <span class="profile-stat-label"><span class="icon"><i class="ai ai-google-scholar"></i></span>引用</span>
-                  <span class="profile-stat-value citations">37</span>
+                  <span class="profile-stat-value citations">51</span>
                 </span>
               </a>
               <a href="https://github.com/Bean-Young?tab=repositories" target="_blank" rel="noopener">
-                <span class="profile-stat-badge" data-stat-url="https://cdn.jsdelivr.net/gh/Bean-Young/bean-young.github.io@google-scholar-stats/github_stars_shieldsio.json" data-stat-fallback="56">
+                <span class="profile-stat-badge" data-stat-url="https://raw.githubusercontent.com/Bean-Young/bean-young.github.io/google-scholar-stats/github_stars_shieldsio.json" data-stat-fallback="56">
                   <span class="profile-stat-label"><span class="icon"><i class="fab fa-github"></i></span>星标</span>
                   <span class="profile-stat-value stars">56</span>
                 </span>
@@ -3822,14 +3822,38 @@ layout: null
       document.querySelectorAll('.profile-stat-badge[data-stat-url]').forEach(async (badge) => {
         const value = badge.querySelector('.profile-stat-value');
         if (!value) return;
-        try {
-          const response = await fetch(badge.dataset.statUrl, { cache: 'no-store' });
-          if (!response.ok) throw new Error('stat request failed');
-          const data = await response.json();
-          if (data && data.message) value.textContent = data.message;
-        } catch (error) {
-          value.textContent = badge.dataset.statFallback || value.textContent;
+        const primary = badge.dataset.statUrl;
+        const backup = primary.replace(
+          'https://raw.githubusercontent.com/Bean-Young/bean-young.github.io/google-scholar-stats/',
+          'https://cdn.jsdelivr.net/gh/Bean-Young/bean-young.github.io@google-scholar-stats/'
+        );
+        for (const url of [...new Set([primary, backup])]) {
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 5000);
+          try {
+            const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+            if (!response.ok) throw new Error('stat request failed');
+            const data = await response.json();
+            if (!/^\d+$/.test(String(data.message))) throw new Error('invalid stat');
+            value.textContent = data.message;
+            const updated = data.last_success ? new Date(data.last_success.replace(' ', 'T')) : null;
+            const knownDate = updated && Number.isFinite(updated.getTime());
+            const stale = data.status === 'stale' || !knownDate || Date.now() - updated.getTime() > 3 * 86400000;
+            badge.dataset.statStatus = stale ? 'stale' : 'ok';
+            badge.title = data.label === 'citations'
+              ? (stale ? 'Cached Google Scholar count. ' : 'Google Scholar count. ') +
+                (knownDate ? 'Last successful fetch: ' + updated.toLocaleString() : 'Last successful fetch: unknown')
+              : 'GitHub repository stars';
+            return;
+          } catch (error) {
+            // Try the CDN only when the direct data source is unavailable.
+          } finally {
+            clearTimeout(timeout);
+          }
         }
+        value.textContent = badge.dataset.statFallback || value.textContent;
+        badge.dataset.statStatus = 'unavailable';
+        badge.title = 'Statistics unavailable; showing the last bundled count.';
       });
     }
 

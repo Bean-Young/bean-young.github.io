@@ -1,73 +1,58 @@
-# Based on https://github.com/RayeRen/acad-homepage.github.io/blob/main/google_scholar_crawler/main.py
-# We do NOT pass section "publications" into scholarly.fill(): that triggers one (or many) requests
-# per paper and often runs tens of minutes or looks “stuck” in GitHub Actions under Scholar rate limits.
-from scholarly import scholarly
 import json
-from datetime import datetime
 import os
-from pathlib import Path
+import sys
 import time
+from datetime import datetime, timezone
+from pathlib import Path
 
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
-RETRY_DELAYS = (10, 30)
-scholarly.set_timeout(20)
+from scholar_profile import fetch_profile
 
-
-def fetch_author(author_id: str) -> dict:
-    last_error = None
-    for attempt in range(len(RETRY_DELAYS) + 1):
-        try:
-            author = scholarly.search_author_id(author_id)
-            scholarly.fill(author, sections=["basics", "indices", "counts"])
-            if not author.get("name"):
-                raise RuntimeError("Google Scholar returned an incomplete author profile.")
-            return author
-        except Exception as exc:
-            last_error = exc
-            if attempt < len(RETRY_DELAYS):
-                delay = RETRY_DELAYS[attempt]
-                print(
-                    f"Google Scholar request failed ({exc!r}); retrying in {delay}s.",
-                    flush=True,
-                )
-                time.sleep(delay)
-    raise RuntimeError("Google Scholar author profile is temporarily unavailable.") from last_error
+RESULTS_DIR = Path(__file__).resolve().parent / 'results'
 
 
-def main() -> None:
+def write_json(path, payload):
+    temporary = path.with_suffix(path.suffix + '.tmp')
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    temporary.replace(path)
+
+
+def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    data_path = RESULTS_DIR / "gs_data.json"
-    shield_path = RESULTS_DIR / "gs_data_shieldsio.json"
+    data_path = RESULTS_DIR / 'gs_data.json'
+    shield_path = RESULTS_DIR / 'gs_data_shieldsio.json'
+    attempted = datetime.now(timezone.utc).isoformat()
+    author_id = os.environ.get('GOOGLE_SCHOLAR_ID') or 'SBZ_9bAAAAAJ'
+    error = None
+    for attempt in range(2):
+        try:
+            author = fetch_profile(author_id)
+            break
+        except Exception as exc:
+            error = exc
+            print(f'Scholar attempt {attempt + 1}/2 failed: {exc}', flush=True)
+            if attempt == 0:
+                time.sleep(5)
+    else:
+        previous = json.loads(data_path.read_text(encoding='utf-8')) if data_path.exists() else {}
+        status = {'status': 'stale', 'last_attempt': attempted,
+                  'last_success': previous.get('updated'),
+                  'error': type(error).__name__ + ': ' + str(error)}
+        write_json(RESULTS_DIR / 'gs_update_status.json', status)
+        if isinstance(previous.get('citedby'), int):
+            write_json(shield_path, {'schemaVersion': 1, 'label': 'citations',
+                                    'message': str(previous['citedby']), **status})
+        print('::warning::Scholar fetch failed. Previous counts retained; see gs_update_status.json.', flush=True)
+        return 1
 
-    try:
-        author = fetch_author(os.environ["GOOGLE_SCHOLAR_ID"])
-    except Exception as exc:
-        if data_path.is_file() and shield_path.is_file():
-            print(
-                f"::warning::Google Scholar is temporarily unavailable; "
-                f"keeping the last successful citation data. ({exc})"
-            )
-            return
-        raise
-
-    author["updated"] = str(datetime.now())
-    pubs = author.get("publications") or []
-    author["publications"] = (
-        {v["author_pub_id"]: v for v in pubs} if pubs else {}
-    )
-
-    print(json.dumps(author, indent=2))
-    with data_path.open("w", encoding="utf-8") as outfile:
-        json.dump(author, outfile, ensure_ascii=False)
-
-    shieldio_data = {
-        "schemaVersion": 1,
-        "label": "citations",
-        "message": f"{author.get('citedby', 0)}",
-    }
-    with shield_path.open("w", encoding="utf-8") as outfile:
-        json.dump(shieldio_data, outfile, ensure_ascii=False)
+    author['updated'] = datetime.now(timezone.utc).isoformat()
+    write_json(data_path, author)
+    status = {'status': 'ok', 'last_attempt': attempted, 'last_success': author['updated']}
+    write_json(shield_path, {'schemaVersion': 1, 'label': 'citations',
+                            'message': str(author['citedby']), **status})
+    write_json(RESULTS_DIR / 'gs_update_status.json', status)
+    print(f"Updated citations: {author['citedby']}; publications: {len(author['publications'])}", flush=True)
+    return 0
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    sys.exit(main())

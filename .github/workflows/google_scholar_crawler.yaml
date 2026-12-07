@@ -1,35 +1,42 @@
-# Copied from https://github.com/RayeRen/acad-homepage.github.io/blob/main/.github/workflows/google_scholar_crawler.yaml
-# + permissions (required for GITHUB_TOKEN to push a branch on current GitHub).
 name: Get Citation Data
 
 on:
-  page_build:
+  push:
+    branches: [main]
+    paths:
+      - 'google_scholar_crawler/**'
+      - '.github/workflows/google_scholar_crawler.yaml'
   schedule:
-    - cron: "0 8 * * *"
+    - cron: "17 2,14 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: google-scholar-stats
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Install Reqs
-        run: pip install -r google_scholar_crawler/requirements.txt
+      - name: Test Scholar parser and fallback
+        run: |
+          python -m unittest discover -s google_scholar_crawler/tests -v
+          node google_scholar_crawler/tests/test_profile_badges.cjs
 
       - name: Restore Last Successful Data
         run: |
           git fetch origin google-scholar-stats
           mkdir -p google_scholar_crawler/results
-          for file in gs_data.json gs_data_shieldsio.json gs_publication_citations.json; do
+          for file in gs_data.json gs_data_shieldsio.json gs_publication_citations.json gs_update_status.json github_stars_shieldsio.json; do
             if git show "origin/google-scholar-stats:${file}" > "google_scholar_crawler/results/${file}.tmp"; then
               mv "google_scholar_crawler/results/${file}.tmp" "google_scholar_crawler/results/${file}"
             else
@@ -37,24 +44,54 @@ jobs:
             fi
           done
 
-      - name: Run
+      - name: Fetch Google Scholar
+        id: scholar
+        continue-on-error: true
         env:
           GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+        run: python google_scholar_crawler/main.py
+
+      - name: Update Per-Paper Citations
+        if: steps.scholar.outcome == 'success'
+        env:
+          GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+        run: python google_scholar_crawler/update_paper_graph_citations.py
+
+      - name: Update GitHub Stars
+        continue-on-error: true
+        env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python google_scholar_crawler/github_stars.py
+
+      - name: Publish Data and Fetch Status
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd ./google_scholar_crawler
-          if ! timeout 120s python main.py; then
-            echo "::warning::Scholar profile update timed out; keeping the last successful data."
-          fi
-          python github_stars.py
-          if ! timeout 180s python update_paper_graph_citations.py; then
-            echo "::warning::Paper citation update timed out; keeping the last successful data."
-          fi
-          cd ./results
-          git init
-          git config --local user.name "${GITHUB_ACTOR}"
-          export remote_repo="https://${GITHUB_ACTOR}:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
+          cd google_scholar_crawler/results
+          test -f gs_update_status.json
+          git init -b google-scholar-stats
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add *.json
-          git commit -m "Updated Citation Data"
-          git push "${remote_repo}" HEAD:google-scholar-stats --force
+          git commit -m "Update citation data and freshness status"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:google-scholar-stats --force
+
+      - name: Report Actual Freshness
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          path = Path("google_scholar_crawler/results/gs_update_status.json")
+          status = json.loads(path.read_text()) if path.exists() else {}
+          fresh = status.get("status") == "ok" and "${{ steps.scholar.outcome }}" == "success"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("## Scholar citation update\n")
+              summary.write(f"Fresh data fetched: {fresh}\n\n")
+              summary.write(f"Last successful fetch: {status.get('last_success', 'Unknown')}\n")
+              if not fresh:
+                  summary.write("\nGoogle Scholar could not be fetched. Previous citation counts were retained.\n")
+          sys.exit(0 if fresh else 1)
+          PY
