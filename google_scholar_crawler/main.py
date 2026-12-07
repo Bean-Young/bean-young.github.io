@@ -4,6 +4,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 
 from scholar_profile import fetch_profile
 
@@ -21,6 +22,7 @@ def main():
     data_path = RESULTS_DIR / 'gs_data.json'
     shield_path = RESULTS_DIR / 'gs_data_shieldsio.json'
     attempted = datetime.now(timezone.utc).isoformat()
+    run_id = os.environ.get('GITHUB_RUN_ID', 'local')
     author_id = os.environ.get('GOOGLE_SCHOLAR_ID') or 'SBZ_9bAAAAAJ'
     error = None
     for attempt in range(2):
@@ -34,7 +36,11 @@ def main():
                 time.sleep(5)
     else:
         previous = json.loads(data_path.read_text(encoding='utf-8')) if data_path.exists() else {}
-        status = {'status': 'stale', 'last_attempt': attempted,
+        recoverable = ((isinstance(error, HTTPError) and error.code in (403, 408, 429, 500, 502, 503, 504))
+                       or (isinstance(error, (URLError, TimeoutError, ConnectionError))
+                           and not isinstance(error, HTTPError)))
+        status = {'status': 'stale', 'last_attempt': attempted, 'run_id': run_id,
+                  'recoverable': recoverable,
                   'last_success': previous.get('updated'),
                   'error': type(error).__name__ + ': ' + str(error)}
         write_json(RESULTS_DIR / 'gs_update_status.json', status)
@@ -46,7 +52,7 @@ def main():
 
     author['updated'] = datetime.now(timezone.utc).isoformat()
     write_json(data_path, author)
-    status = {'status': 'ok', 'last_attempt': attempted, 'last_success': author['updated']}
+    status = {'status': 'ok', 'last_attempt': attempted, 'last_success': author['updated'], 'run_id': run_id}
     write_json(shield_path, {'schemaVersion': 1, 'label': 'citations',
                             'message': str(author['citedby']), **status})
     write_json(RESULTS_DIR / 'gs_update_status.json', status)

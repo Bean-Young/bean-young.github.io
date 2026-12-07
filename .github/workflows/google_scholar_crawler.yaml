@@ -80,18 +80,6 @@ jobs:
 
       - name: Report Actual Freshness
         if: always()
-        run: |
-          python - <<'PY'
-          import json, os, sys
-          from pathlib import Path
-          path = Path("google_scholar_crawler/results/gs_update_status.json")
-          status = json.loads(path.read_text()) if path.exists() else {}
-          fresh = status.get("status") == "ok" and "${{ steps.scholar.outcome }}" == "success"
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-              summary.write("## Scholar citation update\n")
-              summary.write(f"Fresh data fetched: {fresh}\n\n")
-              summary.write(f"Last successful fetch: {status.get('last_success', 'Unknown')}\n")
-              if not fresh:
-                  summary.write("\nGoogle Scholar could not be fetched. Previous citation counts were retained.\n")
-          sys.exit(0 if fresh else 1)
-          PY
+        env:
+          SCHOLAR_OUTCOME: ${{ steps.scholar.outcome }}
+        run: python google_scholar_crawler/report_status.py
