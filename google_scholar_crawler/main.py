@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
-from scholar_profile import fetch_profile
+from scholar_profile import fetch_profile, SerpApiError
 
 RESULTS_DIR = Path(__file__).resolve().parent / 'results'
 
@@ -37,6 +37,7 @@ def main():
     else:
         previous = json.loads(data_path.read_text(encoding='utf-8')) if data_path.exists() else {}
         recoverable = ((isinstance(error, HTTPError) and error.code in (403, 408, 429, 500, 502, 503, 504))
+                       or (isinstance(error, SerpApiError) and error.status in (408, 429, 500, 502, 503, 504))
                        or (isinstance(error, (URLError, TimeoutError, ConnectionError))
                            and not isinstance(error, HTTPError)))
         status = {'status': 'stale', 'last_attempt': attempted, 'run_id': run_id,

@@ -1,5 +1,8 @@
 """Bounded public-profile retrieval; no scholarly internal retry/proxy loop."""
 import re
+import json
+import os
+from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -88,7 +91,7 @@ def parse_profile(html, author_id):
     return author
 
 
-def fetch_profile(author_id, opener=urlopen):
+def fetch_public_profile(author_id, opener=urlopen):
     if not re.fullmatch(r'[A-Za-z0-9_-]+', author_id):
         raise ValueError('Invalid Scholar ID.')
     params = urlencode({'user': author_id, 'hl': 'en', 'cstart': 0, 'pagesize': 100})
@@ -96,3 +99,71 @@ def fetch_profile(author_id, opener=urlopen):
                       headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'en-US,en;q=0.9'})
     with opener(request, timeout=25) as response:
         return parse_profile(response.read().decode('utf-8'), author_id)
+
+
+class SerpApiError(RuntimeError):
+    def __init__(self, status):
+        self.status = status
+        super().__init__(f'SerpAPI request failed (HTTP {status}); check key, quota, or provider availability.')
+
+
+def parse_serpapi_profile(payload, author_id):
+    if payload.get('error') or payload.get('search_metadata', {}).get('status') != 'Success':
+        raise ValueError('SerpAPI did not return a successful Scholar author result.')
+    if payload.get('search_parameters', {}).get('author_id') != author_id:
+        raise ValueError('SerpAPI returned a different Scholar author ID.')
+    profile = payload.get('author') or {}
+    if not profile.get('name'):
+        raise ValueError('SerpAPI returned an incomplete author profile.')
+    table = (payload.get('cited_by') or {}).get('table') or []
+    citation_rows = [row['citations'] for row in table if 'citations' in row]
+    if len(citation_rows) != 1 or 'all' not in citation_rows[0]:
+        raise ValueError('SerpAPI response has no verified total citation count.')
+    author = {'scholar_id': author_id, 'name': profile['name'],
+              'source': 'Google Scholar via SerpAPI',
+              'affiliation': profile.get('affiliations', ''),
+              'citedby': number(str(citation_rows[0]['all'])),
+              'publications': {}}
+    for row in table:
+        for provider_key, key in (('citations', 'citedby'), ('h_index', 'hindex'), ('i10_index', 'i10index')):
+            if provider_key not in row:
+                continue
+            stats = row[provider_key]
+            author[key] = number(str(stats['all']))
+            recent = [v for k, v in stats.items() if k != 'all']
+            if len(recent) == 1:
+                author[key + '5y'] = number(str(recent[0]))
+    for article in payload.get('articles') or []:
+        title = article.get('title', '').strip()
+        if not title:
+            continue
+        count = number(str((article.get('cited_by') or {}).get('value', 0)))
+        author['publications'][article.get('citation_id') or title] = {
+            'bib': {'title': title}, 'num_citations': count}
+    author['publications_complete'] = not bool((payload.get('serpapi_pagination') or {}).get('next'))
+    return author
+
+
+def fetch_serpapi_profile(author_id, api_key, opener=urlopen):
+    params = urlencode({'engine': 'google_scholar_author', 'author_id': author_id,
+                        'hl': 'en', 'num': 100, 'api_key': api_key})
+    request = Request('https://serpapi.com/search.json?' + params,
+                      headers={'Accept': 'application/json'})
+    try:
+        with opener(request, timeout=30) as response:
+            payload = json.loads(response.read().decode('utf-8'))
+    except HTTPError as exc:
+        # Never publish the authenticated URL or upstream response body.
+        raise SerpApiError(exc.code) from None
+    except (URLError, TimeoutError, ConnectionError):
+        raise SerpApiError(503) from None
+    return parse_serpapi_profile(payload, author_id)
+
+
+def fetch_profile(author_id, opener=urlopen):
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', author_id):
+        raise ValueError('Invalid Scholar ID.')
+    api_key = os.environ.get('SERPAPI_API_KEY', '').strip()
+    if api_key:
+        return fetch_serpapi_profile(author_id, api_key, opener)
+    return fetch_public_profile(author_id, opener)

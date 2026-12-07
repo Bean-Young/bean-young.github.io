@@ -7,7 +7,7 @@ on:
       - 'google_scholar_crawler/**'
       - '.github/workflows/google_scholar_crawler.yaml'
   schedule:
-    - cron: "17 2,14 * * *"
+    - cron: "17 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -49,6 +49,7 @@ jobs:
         continue-on-error: true
         env:
           GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
         run: python google_scholar_crawler/main.py
 
       - name: Update Per-Paper Citations
