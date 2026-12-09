@@ -181,8 +181,8 @@
     },
     {
       "id": "p-m3detect",
-      "title": "M3-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models",
-      "shortLabel": "M3-DETECT",
+      "title": "M³-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models",
+      "shortLabel": "M³-DETECT",
       "scholarTitle": "M3-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models",
       "year": 2027,
       "venue": "AAAI AISI",
