@@ -27,8 +27,8 @@ function withAggregatedCitations(nodes: PaperNode[]): PaperNode[] {
 function oneLineSummary(node: PaperNode, isZh: boolean): string {
   if (isZh && node.summaryZh) return node.summaryZh;
   if (node.summary) return node.summary;
-  if (isZh) return `该工作聚焦于 ${node.field}，并与 Medical AI 主线形成关联。`;
-  return `This work focuses on ${node.field} and connects to the Medical AI storyline.`;
+  if (isZh) return `该工作聚焦于 ${node.field}，并与 Biomedical AI 主线形成关联。`;
+  return `This work focuses on ${node.field} and connects to the Biomedical AI storyline.`;
 }
 
 export default function App() {

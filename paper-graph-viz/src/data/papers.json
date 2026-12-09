@@ -2,13 +2,13 @@
   "nodes": [
     {
       "id": "hub-medical",
-      "title": "Medical AI",
-      "shortLabel": "Medical AI",
+      "title": "Biomedical AI",
+      "shortLabel": "Biomedical AI",
       "year": 2026,
       "venue": "Research Center",
       "url": "https://bean-young.github.io/#research-interests",
       "citations": 1200,
-      "field": "Medical AI",
+      "field": "Biomedical AI",
       "role": "hub"
     },
     {
