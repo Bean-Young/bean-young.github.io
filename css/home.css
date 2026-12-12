@@ -109,3 +109,8 @@
 @media (max-width: 820px) {
   #paper-graph .paper-graph-frame { height: 510px !important; }
 }
+
+#research-interests .research-interest-poster {
+  background-color: #fff;
+  filter: url(#research-white);
+}

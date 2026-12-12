@@ -1154,6 +1154,16 @@ layout: null
 
   <!-- Research Interests Section -->
   <section class="section" id="research-interests">
+    <!-- Blend white over near-white poster backgrounds, fading in from RGB mean 242 to 247. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="research-white" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix type="matrix" values="0 0 0 0 1
+                                           0 0 0 0 1
+                                           0 0 0 0 1
+                                           17 17 17 0 -48.4" />
+        <feComposite in2="SourceGraphic" operator="over" />
+      </filter>
+    </svg>
     <div class="container is-max-desktop">
       <h2 class="title is-3">Research Interests</h2>
       <h3 class="title is-4 has-text-centered" style="margin-top: 2rem; margin-bottom: 1.5rem; font-weight: bold;">Biomedical AI</h3>
@@ -1163,8 +1173,8 @@ layout: null
             <div class="research-interest-visual">
               <img class="research-interest-poster" src="/document/research-3d-reconstruction-poster.jpg" alt="" aria-hidden="true" decoding="async">
               <video class="research-interest-media" autoplay loop muted playsinline preload="none" poster="/document/research-3d-reconstruction-poster.jpg" data-lazy-video aria-label="Animated illustration of multimodal 3D biomedical reconstruction">
-                <source data-src="/document/research-3d-reconstruction.webm" type="video/webm">
-                <source data-src="/document/research-3d-reconstruction.mp4" type="video/mp4">
+                <source data-src="/document/research-3d-reconstruction.webm?v=white1" type="video/webm">
+                <source data-src="/document/research-3d-reconstruction.mp4?v=white1" type="video/mp4">
               </video>
             </div>
             <h3 class="subtitle is-5" style="margin-bottom: 0;">3D Reconstruction</h3>
@@ -1175,8 +1185,8 @@ layout: null
             <div class="research-interest-visual">
               <img class="research-interest-poster" src="/document/research-intelligent-diagnosis-poster.jpg" alt="" aria-hidden="true" decoding="async">
               <video class="research-interest-media" autoplay loop muted playsinline preload="none" poster="/document/research-intelligent-diagnosis-poster.jpg" data-lazy-video aria-label="Animated illustration of intelligent biomedical diagnosis with Dataset, LLM, and RL">
-                <source data-src="/document/research-intelligent-diagnosis.webm" type="video/webm">
-                <source data-src="/document/research-intelligent-diagnosis.mp4" type="video/mp4">
+                <source data-src="/document/research-intelligent-diagnosis.webm?v=white1" type="video/webm">
+                <source data-src="/document/research-intelligent-diagnosis.mp4?v=white1" type="video/mp4">
               </video>
             </div>
             <h3 class="subtitle is-5" style="margin-bottom: 0;">Intelligent Diagnosis</h3>
@@ -1187,8 +1197,8 @@ layout: null
             <div class="research-interest-visual">
               <img class="research-interest-poster" src="/document/research-trustworthy-ai-poster.jpg" alt="" aria-hidden="true" decoding="async">
               <video class="research-interest-media" autoplay loop muted playsinline preload="none" poster="/document/research-trustworthy-ai-poster.jpg" data-lazy-video aria-label="Animated illustration of trustworthy biomedical AI from Shift through Safety to Clinic">
-                <source data-src="/document/research-trustworthy-ai.webm" type="video/webm">
-                <source data-src="/document/research-trustworthy-ai.mp4" type="video/mp4">
+                <source data-src="/document/research-trustworthy-ai.webm?v=white1" type="video/webm">
+                <source data-src="/document/research-trustworthy-ai.mp4?v=white1" type="video/mp4">
               </video>
             </div>
             <h3 class="subtitle is-5" style="margin-bottom: 0;">Trustworthy AI</h3>
