@@ -1,0 +1,112 @@
+{
+  "scholar_id": "SBZ_9bAAAAAJ",
+  "name": "Yuezhe Yang",
+  "source": "Google Scholar via SerpAPI",
+  "affiliation": "Anhui University",
+  "citedby": 58,
+  "publications": {
+    "SBZ_9bAAAAAJ:EYYDruWGBe4C": {
+      "bib": {
+        "title": "EM-Net: Effective and Morphology-Aware Network for Skin Lesion Segmentation"
+      },
+      "num_citations": 18
+    },
+    "SBZ_9bAAAAAJ:u-x6o8ySG0sC": {
+      "bib": {
+        "title": "An Annotated Heterogeneous Ultrasound Database"
+      },
+      "num_citations": 14
+    },
+    "SBZ_9bAAAAAJ:vDijr-p_gm4C": {
+      "bib": {
+        "title": "Representation Paradigms in AI-based 3D Radiological Image Reconstruction: A Literature Review"
+      },
+      "num_citations": 12
+    },
+    "SBZ_9bAAAAAJ:3fE2CSJIrl8C": {
+      "bib": {
+        "title": "UltraGS: Real-Time Physically-Decoupled Gaussian Splatting for Ultrasound Novel View Synthesis"
+      },
+      "num_citations": 9
+    },
+    "SBZ_9bAAAAAJ:Tyk-4Ss8FVUC": {
+      "bib": {
+        "title": "Federated Learning-Based Virtual Dual-Energy CT Generation from Single-Energy CT for Gout Detection"
+      },
+      "num_citations": 4
+    },
+    "SBZ_9bAAAAAJ:kNdYIx-mwKoC": {
+      "bib": {
+        "title": "Auto-US: An Ultrasound Video Diagnosis Agent Using Video Classification Framework and LLMs"
+      },
+      "num_citations": 1
+    },
+    "SBZ_9bAAAAAJ:vbGhcppDl1QC": {
+      "bib": {
+        "title": "BrainCARVE: Visual-Semantic Knowledge-Grounded Multimodal Relational Learning for Unpaired Brain Decoding"
+      },
+      "num_citations": 0
+    },
+    "SBZ_9bAAAAAJ:4MWp96NkSFoC": {
+      "bib": {
+        "title": "Geometry-Supervised Visual Representation Learning for Multi-Phenotype Lesion Interpretation in Medical VLMs"
+      },
+      "num_citations": 0
+    },
+    "SBZ_9bAAAAAJ:p__nRnzSRKYC": {
+      "bib": {
+        "title": "∆Representation: Geometry Supervised Representation Learning of Phenotypes via Counterfactual Reasoning for Medical VLMs"
+      },
+      "num_citations": 0
+    },
+    "SBZ_9bAAAAAJ:ML0RJ9NH7IQC": {
+      "bib": {
+        "title": "DARD: Zero-Shot Degradation-Aware Retinex-Guided Diffusion for Low-Light Image Enhancement"
+      },
+      "num_citations": 0
+    },
+    "SBZ_9bAAAAAJ:Z5m8FVwuT1cC": {
+      "bib": {
+        "title": "SetPlanner: A Lightweight Plug-in Point-Set Planner for Frozen SAM"
+      },
+      "num_citations": 0
+    },
+    "SBZ_9bAAAAAJ:BUYA1_V_uYcC": {
+      "bib": {
+        "title": "Agentic Image Restoration Links Closed-Loop Controllers with Protocol-Aware Evaluation"
+      },
+      "num_citations": 0
+    },
+    "SBZ_9bAAAAAJ:URolC5Kub84C": {
+      "bib": {
+        "title": "Conductor: Dynamically Orchestrating Pipeline Parallelism with Multi-Granularity Control"
+      },
+      "num_citations": 0
+    },
+    "SBZ_9bAAAAAJ:uWiczbcajpAC": {
+      "bib": {
+        "title": "Feed-Forward Hierarchical Gaussian Diffusion for Extreme CT Reconstruction"
+      },
+      "num_citations": 0
+    },
+    "SBZ_9bAAAAAJ:zLWjf1WUPmwC": {
+      "bib": {
+        "title": "EasyLens: A Training-Free Plug-and-Play Subtle-Lesion Representation Amplifier for Medical Vision-Language Models"
+      },
+      "num_citations": 0
+    },
+    "SBZ_9bAAAAAJ:Zph67rFs4hoC": {
+      "bib": {
+        "title": "HyperWalker: Dynamic Hypergraph-Based Deep Diagnosis for Multi-Hop Clinical Modeling across EHR and X-Ray in Medical VLMs"
+      },
+      "num_citations": 0
+    }
+  },
+  "citedby5y": 58,
+  "hindex": 4,
+  "hindex5y": 4,
+  "i10index": 3,
+  "i10index5y": 3,
+  "publications_complete": true,
+  "updated": "2026-12-12T16:52:50.300713+00:00"
+}
