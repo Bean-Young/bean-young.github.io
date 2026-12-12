@@ -1,0 +1,111 @@
+/* Shared homepage layout. Colours come from the original theme. */
+.navbar.is-fixed-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: .3rem 2vw;
+  box-shadow: 0 1px 8px #00000010;
+}
+.navbar-end { min-width: 0; }
+.navbar-end .buttons {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: .25rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.navbar-end .buttons .button {
+  margin: 0;
+  padding: .5rem .7rem;
+  font-size: .86rem;
+}
+
+#home {
+  margin-top: 56px;
+}
+#home .hero-body { padding-inline: 1.5rem; }
+#home .portrait {
+  max-width: 272px;
+  margin: auto;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px #0000001c;
+}
+#home .portrait img { display: block; width: 100%; }
+#home h1.title {
+  font-size: clamp(2rem, 3.3vw, 2.65rem);
+  letter-spacing: -.025em;
+  margin-bottom: 1rem;
+}
+#home .content {
+  text-align: start !important;
+  line-height: 1.62;
+}
+#home .content p b { font-weight: 500; }
+#home .profile-action-buttons .button {
+  border-radius: 7px;
+}
+#home .profile-stat-badge {
+  font-family: inherit;
+  font-size: .8rem;
+  box-shadow: none;
+}
+#home .profile-stat-value {
+  border-radius: 5px;
+}
+
+.section > .container > h2.title.is-3 {
+  letter-spacing: -.015em;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+}
+#research-interests .box {
+  border-radius: 12px;
+  box-shadow: 0 4px 14px #00000009 !important;
+}
+#publications .publication-block.columns {
+  padding-block: .55rem;
+}
+#publications .publication-description { line-height: 1.6; }
+
+@media (max-width: 1180px) {
+  .navbar-brand .navbar-item span { display: none; }
+  .navbar-end .buttons .button { padding-inline: .5rem; font-size: .8rem; }
+}
+@media (max-width: 900px) {
+  .navbar-end .navbar-item { padding-inline: 0; }
+  .navbar-end .buttons .button { font-size: .74rem; }
+}
+@media (max-width: 768px) {
+  #home .hero-body.container { padding: 1.6rem 1.25rem !important; }
+  #home .portrait { max-width: 156px; }
+  #home .column.is-4 { margin-bottom: 0; }
+  #home h1.title { text-align: center; }
+  #home .profile-stat-badges { justify-content: center; }
+  #publications .publication-links { flex-wrap: wrap; }
+  #publications .filter-section .columns {
+    display: flex;
+    flex-flow: row wrap;
+    gap: .5rem;
+    margin: 0;
+    align-items: center;
+  }
+  #publications .filter-section .column {
+    width: auto;
+    padding: 0;
+    margin: 0;
+    flex: none;
+  }
+  #publications .filter-section :is(.button, .select, select) {
+    font-size: .82rem;
+  }
+  #publications .filter-section .button.is-static { padding-inline: .45rem; }
+  #publications .publication-links .button {
+    margin: 0;
+    padding-inline: .55rem;
+  }
+}
+
+#paper-graph .paper-graph-frame { height: 440px !important; }
+@media (max-width: 820px) {
+  #paper-graph .paper-graph-frame { height: 510px !important; }
+}

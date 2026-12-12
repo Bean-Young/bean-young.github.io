@@ -1,14 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ForceGraph2D from 'react-force-graph-2d';
 import type { ForceGraphMethods, LinkObject, NodeObject } from 'react-force-graph-2d';
 import type { PaperLink, PaperNode } from '../types';
-import {
-  computeHighlight,
-  linkColorFor,
-  linkKey,
-  nodeColorFor,
-  nodeRadius,
-} from '../lib/graphUtils';
+import { computeHighlight, linkKey } from '../lib/graphUtils';
+import { drawNode, radius, seedPosition } from '../lib/mapStyle';
+import { forceX, forceY, forceCollide } from 'd3-force';
 
 type Props = {
   graphData: { nodes: PaperNode[]; links: PaperLink[] };
@@ -38,23 +34,26 @@ export function PaperForceGraph({
   >(undefined);
   const clickTimerRef = useRef<number | null>(null);
   const lastClickRef = useRef<{ id: string; t: number }>({ id: '', t: 0 });
-  const labelBoxesRef = useRef<Array<{ x1: number; y1: number; x2: number; y2: number }>>([]);
+  const [hover,setHover] = useState<string|null>(null);
+  const active = hover ?? focusId;
+  const unit = width<600 ? Math.min(.78,width/473,height/530) : Math.min(1,width/835,height/360);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const interactionRef = useRef<HTMLDivElement>(null);
 
   const hi = useMemo(
-    () => computeHighlight(focusId, graphData.links),
-    [focusId, graphData.links],
+    () => computeHighlight(active, graphData.links),
+    [active, graphData.links],
   );
 
   const focusNode = useCallback(
     (node: PaperNode) => {
       const fg = fgRef.current;
       if (!fg || node.x === undefined || node.y === undefined) return;
-      const duration = 460;
-      fg.centerAt(node.x, node.y, duration);
-      fg.zoom(node.role === 'paper' ? 1.75 : width <= 680 ? 1.65 : 2.15, duration);
+      const duration = reduced ? 0 : 400;
+      fg.centerAt(node.x + (width>680 && node.role === 'paper' ? 110 : 0), node.y, duration);
+      fg.zoom(node.role === 'paper' ? 1.45 : 1.18, duration);
     },
-    [width],
+    [width,reduced],
   );
 
   useEffect(() => {
@@ -67,61 +66,6 @@ export function PaperForceGraph({
     surface.addEventListener('wheel', allowPinchOnly, { capture: true, passive: true });
     return () => surface.removeEventListener('wheel', allowPinchOnly, true);
   }, []);
-
-  const clampNodeToViewport = useCallback(
-    (node: NodeObject<PaperNode>, mode: 'soft' | 'hard') => {
-      const fg = fgRef.current;
-      if (!fg) return;
-      const pad = 10;
-      const topLeft = fg.screen2GraphCoords(pad, pad);
-      const bottomRight = fg.screen2GraphCoords(width - pad, height - pad);
-      const minX = Math.min(topLeft.x, bottomRight.x);
-      const maxX = Math.max(topLeft.x, bottomRight.x);
-      const minY = Math.min(topLeft.y, bottomRight.y);
-      const maxY = Math.max(topLeft.y, bottomRight.y);
-      if (node.x === undefined || node.y === undefined) return;
-
-      const damping = 0.22; // 越小阻力越强
-      let bounced = false;
-
-      if (mode === 'soft') {
-        if (node.x < minX) node.x = minX - (minX - node.x) * damping;
-        if (node.x > maxX) node.x = maxX + (node.x - maxX) * damping;
-        if (node.y < minY) node.y = minY - (minY - node.y) * damping;
-        if (node.y > maxY) node.y = maxY + (node.y - maxY) * damping;
-        node.fx = node.x;
-        node.fy = node.y;
-        return;
-      }
-
-      if (node.x < minX) {
-        node.x = minX;
-        node.vx = Math.abs(node.vx ?? 0) * 0.7 + 0.4;
-        bounced = true;
-      } else if (node.x > maxX) {
-        node.x = maxX;
-        node.vx = -Math.abs(node.vx ?? 0) * 0.7 - 0.4;
-        bounced = true;
-      }
-
-      if (node.y < minY) {
-        node.y = minY;
-        node.vy = Math.abs(node.vy ?? 0) * 0.7 + 0.4;
-        bounced = true;
-      } else if (node.y > maxY) {
-        node.y = maxY;
-        node.vy = -Math.abs(node.vy ?? 0) * 0.7 - 0.4;
-        bounced = true;
-      }
-
-      node.fx = node.x;
-      node.fy = node.y;
-      if (bounced) {
-        fg.d3ReheatSimulation();
-      }
-    },
-    [width, height],
-  );
 
   const handleNodeClick = useCallback(
     (node: NodeObject<PaperNode>) => {
@@ -154,15 +98,49 @@ export function PaperForceGraph({
     [focusId, focusNode, onFocus, onSelectNode, onOpenNode],
   );
 
-  // RESET: restore overview view without forcing node zoom on single click.
   useEffect(() => {
-    if (!resetTick) return;
-    const fg = fgRef.current;
-    if (!fg) return;
-    window.setTimeout(() => {
-      fg.zoomToFit(420, 34);
-    }, 20);
-  }, [resetTick]);
+    const fg=fgRef.current;
+    if(!fg) return;
+    const scale = Math.min(width / 920, height / 380, 1.12);
+    const spacing = width < 600 ? unit * .77 : scale;
+    const hubLink = 'cat-general|hub-medical|similar';
+    const length = (l: PaperLink) => {
+      if (linkKey(l) === hubLink) return 218 * spacing;
+      if (l.type === 'extends') return 112 * spacing;
+      return (linkKey(l).startsWith('hub-medical|') ? 153 : 112) * spacing;
+    };
+    fg.d3Force('center', null);
+    fg.d3Force('charge')?.strength(-410 * spacing ** 2);
+    fg.d3Force('link')?.strength((l:PaperLink) => l.type === 'extends' ? .08 : .55).distance(length);
+    // A shared, weak pull toward the canvas centre leaves the clusters free to rotate.
+    fg.d3Force('x',forceX<PaperNode>(0).strength(width < 600 ? .047 : .012));
+    fg.d3Force('y',forceY<PaperNode>(0).strength(width < 600 ? .016 : .06));
+    fg.d3Force('collide',forceCollide<PaperNode>(n => n.role === 'paper'
+      ? Math.max(24, 37 * unit) : radius(n,unit) + 6).iterations(3));
+    for (const n of graphData.nodes) {
+      [n.x,n.y] = seedPosition(n,width,height);
+      n.vx = n.vy = 0;
+    }
+    fg.d3Force('bounds', () => {
+      for (const n of graphData.nodes) {
+        if (n.x == null || n.y == null) continue;
+        const paper = n.role === 'paper';
+        const pad = radius(n,unit) + 8;
+        const dx = width/2 - (paper ? Math.max(10,unit*13)*(n.shortLabel?.length ?? 8)*.34+6 : pad);
+        const dy = height/2 - pad;
+        const controls = n.y < 132-height/2+pad ? 50 : 0;
+        n.x = Math.max(-dx, Math.min(dx-controls, n.x));
+        n.y = Math.max(-dy, Math.min(dy-(paper ? 17 : 0), n.y));
+      }
+    });
+    fg.d3ReheatSimulation();
+  },[width,height,unit,graphData,resetTick]);
+
+  useEffect(()=>{
+    if(focusId) return;
+    fgRef.current?.centerAt(0,0,reduced?0:280);
+    fgRef.current?.zoom(1,reduced?0:280);
+  },[focusId,resetTick,width,height,reduced]);
 
   useEffect(() => {
     if (!focusId) return;
@@ -182,17 +160,6 @@ export function PaperForceGraph({
     fg.zoom(nextZoom, 220);
   }, [zoomRequest]);
 
-  useEffect(() => {
-    if (focusId) return;
-    const fitGraph = () => fgRef.current?.zoomToFit(360, width <= 680 ? 16 : 22);
-    const firstFit = window.setTimeout(fitGraph, 240);
-    const settledFit = window.setTimeout(fitGraph, 1050);
-    return () => {
-      window.clearTimeout(firstFit);
-      window.clearTimeout(settledFit);
-    };
-  }, [focusId, width, height]);
-
   return (
     <div className="force-graph" ref={interactionRef}>
     <ForceGraph2D
@@ -205,103 +172,27 @@ export function PaperForceGraph({
       linkSource="source"
       linkTarget="target"
       cooldownTicks={160}
-      warmupTicks={90}
-      d3VelocityDecay={0.35}
+      warmupTicks={0}
+      d3VelocityDecay={0.32}
       minZoom={0.72}
       maxZoom={3.1}
       nodeLabel={() => ''}
-      nodeCanvasObjectMode={() => 'after'}
-      onRenderFramePre={() => {
-        labelBoxesRef.current = [];
-      }}
-      nodeRelSize={1}
-      nodeVal={(n: PaperNode) => nodeRadius(n)}
-      nodeColor={(n: PaperNode) => nodeColorFor(n, focusId, hi)}
-      nodeCanvasObject={(node, ctx, globalScale) => {
-        const n = node as PaperNode;
-        const label = n.shortLabel ?? n.title;
-        const radius = nodeRadius(n);
-        const maxWidth = radius * 1.55;
-        const words = label.split(/\s+/).filter(Boolean);
-        const lines: string[] = [];
-        let line = '';
-        for (const w of words) {
-          const next = line ? `${line} ${w}` : w;
-          const testSize = Math.max(3.6, 5.8 / globalScale);
-          ctx.font = `600 ${testSize}px sans-serif`;
-          if (ctx.measureText(next).width <= maxWidth || !line) {
-            line = next;
-          } else {
-            lines.push(line);
-            line = w;
-          }
-        }
-        if (line) lines.push(line);
-        const limited = lines.slice(0, 2);
-        let fontSize = Math.max(4.2, 6.4 / globalScale);
-        if (n.role === 'hub') {
-          fontSize += 3.8 / globalScale;
-          limited.length = 0;
-          limited.push(label);
-        }
-        const lineHeight = fontSize * 1.03;
-        const startY = (node.y ?? 0) - ((limited.length - 1) * lineHeight) / 2;
-        ctx.font = `600 ${fontSize}px sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#172033';
-        if (n.id === focusId) {
-          ctx.beginPath();
-          ctx.arc(node.x ?? 0, node.y ?? 0, radius + 3 / globalScale, 0, Math.PI * 2);
-          ctx.strokeStyle = '#b7791f';
-          ctx.lineWidth = Math.max(1.2 / globalScale, 0.7);
-          ctx.stroke();
-        }
-        const maxLineWidth = Math.max(
-          ...limited.map((ln) => ctx.measureText(ln).width),
-          0,
-        );
-        const x = node.x ?? 0;
-        const pad = 2;
-        const box = {
-          x1: x - maxLineWidth / 2 - pad,
-          y1: startY - lineHeight / 2 - pad,
-          x2: x + maxLineWidth / 2 + pad,
-          y2: startY + (limited.length - 1) * lineHeight + lineHeight / 2 + pad,
-        };
-        const overlap = labelBoxesRef.current.some(
-          (b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2),
-        );
-        if (overlap && n.role !== 'hub') return;
-        labelBoxesRef.current.push(box);
-        limited.forEach((ln, idx) => {
-          ctx.fillText(ln, x, startY + idx * lineHeight);
-        });
-      }}
-      linkColor={(l: PaperLink) => linkColorFor(l, focusId, hi)}
-      linkWidth={(l: PaperLink) => {
-        const k = linkKey(l);
-        return focusId && hi.highlightLinkKeys.has(k) ? 2.8 : 1.05;
-      }}
-      linkDirectionalArrowLength={(l: PaperLink) =>
-        linkKey(l) === 'cat-general|hub-medical|similar' ? 7 : 3.6
-      }
-      linkDirectionalArrowRelPos={1}
-      linkDirectionalParticles={(l: PaperLink) => {
-        const k = linkKey(l);
-        return focusId && hi.highlightLinkKeys.has(k) ? 4 : 0;
-      }}
-      linkDirectionalParticleWidth={2.2}
-      linkDirectionalParticleSpeed={(l: PaperLink) => {
-        const k = linkKey(l);
-        return focusId && hi.highlightLinkKeys.has(k) ? 0.02 : 0.006;
-      }}
+      nodeCanvasObjectMode={() => 'replace'}
+      nodeCanvasObject={(n,ctx)=>drawNode(n,ctx,unit,n.id===active,!!active&&!hi.neighborIds.has(n.id))}
+      nodePointerAreaPaint={(n,color,ctx)=>drawNode(n,ctx,unit,false,false,color)}
+      onNodeHover={n=>setHover(n?.id??null)}
+      linkColor={l=>hi.highlightLinkKeys.has(linkKey(l))?'#598ce0':active?'#e2e9f2':l.type==='extends'?'#a390cf':'#b3c7e0'}
+      linkLineDash={l=>l.type==='extends'?[4,4]:linkKey(l)==='cat-general|hub-medical|similar'?[7,5]:null}
+      linkWidth={l=>hi.highlightLinkKeys.has(linkKey(l))?2.2:1.5}
+      linkDirectionalParticles={l=>!reduced && hi.highlightLinkKeys.has(linkKey(l))?2:0}
+      linkDirectionalParticleWidth={3}
+      linkDirectionalParticleSpeed={.006}
       onNodeClick={handleNodeClick}
-      onNodeDrag={(node) => {
-        clampNodeToViewport(node as NodeObject<PaperNode>, 'soft');
-      }}
-      onNodeDragEnd={(node) => {
-        clampNodeToViewport(node as NodeObject<PaperNode>, 'hard');
+      onNodeDrag={() => fgRef.current?.d3ReheatSimulation()}
+      onNodeDragEnd={node => {
+        delete node.fx;
+        delete node.fy;
+        fgRef.current?.d3ReheatSimulation();
       }}
       onBackgroundClick={() => {
         if (clickTimerRef.current) {

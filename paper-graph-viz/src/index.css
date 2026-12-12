@@ -115,7 +115,7 @@ a:focus-visible {
 .direction-btn--cyan .direction-btn__dot { background: #56b4c8; }
 .direction-btn--green .direction-btn__dot { background: #70b889; }
 .direction-btn--violet .direction-btn__dot { background: #a98ac7; }
-.direction-btn--amber .direction-btn__dot { background: #d8a25c; }
+.direction-btn--amber .direction-btn__dot { background: #5365ba; }
 
 .paper-picker {
   flex: 0 1 210px;
@@ -315,4 +315,22 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+@media (max-width: 820px) {
+  .map-toolbar { flex-direction: column; align-items: stretch; gap: 4px; padding: 6px; }
+  .map-toolbar__directions { justify-content: space-between; }
+  .paper-picker { flex: none; min-width: 0; }
+  .paper-picker select { height: 36px; }
+  .direction-btn { font-size: 10px; min-height: 34px; padding-inline: 3px; }
+  .graph-control-btn { width: 34px; height: 34px; }
+}
+@media (max-width: 680px) {
+  .map-toolbar__directions { display: flex; flex-wrap: wrap; justify-content: center; }
+  .direction-btn { padding-inline: 5px; white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .map-toolbar__directions { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .direction-btn { white-space: normal; padding: 0; }
+  .direction-btn:first-child { grid-row: span 2; align-self: stretch; }
 }

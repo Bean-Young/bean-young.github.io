@@ -61,7 +61,7 @@ export default function App() {
     const el = wrapRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    setSize({ w: Math.max(320, r.width), h: Math.max(180, r.height) });
+    setSize({ w: Math.max(1, r.width), h: Math.max(180, r.height) });
   }, []);
 
   useEffect(() => {
