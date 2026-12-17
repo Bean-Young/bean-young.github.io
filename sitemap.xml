@@ -40,4 +40,8 @@
     <loc>https://bean-young.github.io/ultrags/</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://bean-young.github.io/purevision/</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>

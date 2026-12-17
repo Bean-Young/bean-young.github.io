@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PureVision | Geometry-Supervised Visual Representation Learning for Multi-Phenotype Lesion Interpretation in Medical VLMs</title>
+  <meta name="description" content="PureVision uses geometric supervision to help medical vision-language models locate lesions and characterize their phenotypes. ICLR 2027.">
+  <link rel="canonical" href="https://bean-young.github.io/purevision/">
+  <meta property="og:image" content="https://bean-young.github.io/purevision/assets/figure1.png">
+  <link rel="stylesheet" href="/css/bulma.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@700&amp;family=Noto+Sans:wght@400;600;700&amp;display=swap">
+  <style>
+    body {font: 400 1rem/1.7 'Noto Sans', system-ui, sans-serif; color:#363636}
+    main,nav {width:min(960px,92%);margin:auto}
+    nav {display:flex;justify-content:space-between;padding:1.1rem 0;border-bottom:1px solid #ebedf1;font-size:.92rem}
+    header {text-align:center;padding:2.25rem 0 1.8rem}
+    h1,h2 {font-family:'Google Sans',system-ui,sans-serif;font-weight:700;text-align:center;text-wrap:balance;line-height:1.17}
+    h1 {font-size:clamp(1.8rem,4.5vw,2.85rem);letter-spacing:-.025em}
+    h2 {font-size:1.85rem;margin:2.8rem 0 1.1rem}
+    .venue {color:#2359aa;font-weight:700;font-size:1.35rem;margin:1rem auto}
+    .authors {font-size:1.14rem;max-width:740px;margin:auto;text-wrap:balance}
+    .authors span,.affiliations span {display:inline-block;margin-inline:.28rem}
+    .affiliations {margin-top:.6rem}
+    .notes,figcaption,caption {font-size:.9rem;color:#555e70;text-align:center;margin:.5rem auto}
+    .buttons {margin-top:1.4rem;justify-content:center}
+    .buttons a {background:#30343a;color:white;border:0}
+    .buttons a:hover,.buttons a:focus {background:#245abd;color:white}
+    figure img {width:100%;display:block}
+    figure {margin:1.5rem auto}
+    section {max-width:840px;margin:auto}
+    section p {margin-bottom:1rem}
+    .table {font-size:.94rem;width:100%}
+    .table td,.table th {text-align:center!important;vertical-align:middle}
+    .table td:first-child,.table th:first-child {text-align:left!important}
+    .table strong {color:#2359aa}
+    pre {white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;margin-bottom:3rem;font-size:.85rem}
+    @media(max-width:600px){header{padding-top:1.5rem}.authors{font-size:1rem}.table td,.table th{padding:.45rem .25rem}.table{font-size:.8rem}.table strong{display:block}}
+  </style>
+</head>
+<body>
+<nav aria-label="Research navigation"><a href="/">← Yuezhe Yang</a><a href="/#publications">More Research</a></nav>
+<main>
+  <header>
+    <h1>Geometry-Supervised Visual Representation Learning for Multi-Phenotype Lesion Interpretation in Medical VLMs</h1>
+    <p class="venue">ICLR 2027</p>
+    <p class="authors">
+      <span>Hao Wang<sup>1,2*</sup>,</span> <span>Qiwei Zeng<sup>2*</sup>,</span>
+      <span>Shuchang Ye<sup>1</sup>,</span> <span>Jinghao Lin<sup>3</sup>,</span>
+      <span><a href="/">Yuezhe Yang</a><sup>2</sup>,</span> <span>Yige Peng<sup>2</sup>,</span>
+      <span>Jinman Kim<sup>1†</sup>,</span> <span>Lei Bi<sup>2†</sup></span>
+    </p>
+    <p class="affiliations"><span><sup>1</sup>The University of Sydney</span> <span><sup>2</sup>Shanghai Jiao Tong University</span> <span><sup>3</sup>Northeastern University</span></p>
+    <p class="notes">* Equal contribution &nbsp; · &nbsp; † Corresponding authors</p>
+    <div class="buttons">
+      <a class="button is-rounded" href="https://arxiv.org/pdf/2610.10238">Paper (PDF)</a>
+      <a class="button is-rounded" href="https://arxiv.org/abs/2610.10238">arXiv</a>
+      <a class="button is-rounded" href="#BibTeX">BibTeX</a>
+    </div>
+  </header>
+  <figure>
+    <a href="assets/figure1.png"><img src="assets/figure1.png" alt="PureEyes organizes anatomical and phenotypic features. PureNeurons selects evidence for question answering and report generation."></a>
+    <figcaption>PureVision connects lesion location and appearance to the image regions that support a model’s answer.</figcaption>
+  </figure>
+  <section>
+    <h2>Abstract</h2>
+    <p>A pulmonary nodule can have several defining features, including its shape, margin and texture. A medical vision-language model must locate the nodule and identify these features together. Image–text alignment alone can lose information about how anatomical regions relate to one another and how different phenotypes vary within a lesion.</p>
+    <p>We introduce <strong>PureVision</strong>, a framework that uses geometric supervision to preserve these relationships in visual representations. We evaluate six medical vision-language models on lung CT, mammography and knee MRI. Across the three datasets, PureVision improves lesion localization and phenotype characterization in both visual question answering and radiology report generation.</p>
+    <h2>How PureVision works</h2>
+    <p><strong>PureEyes</strong> trains two visual encoders. One learns the hierarchy of anatomical structures. The other learns relationships between phenotype subclasses. Each encoder maps image patches into a space whose geometry reflects those relationships.</p>
+    <p><strong>PureNeurons</strong> uses anatomical features to identify patches likely to contain the lesion. It then combines anatomical and phenotypic evidence from those patches for the language model.</p>
+  </section>
+  <figure>
+    <a href="assets/figure2.png"><img loading="lazy" src="assets/figure2.png" alt="Training the two PureEyes encoders and selecting and fusing lesion patches with PureNeurons"></a>
+    <figcaption>PureEyes learns the two representations during training. PureNeurons selects and combines evidence at inference.</figcaption>
+  </figure>
+  <section>
+    <h2>Results</h2>
+    <p>We evaluated 2,600 visual questions and 583 report generation cases. For lesion grounding, the model identifies the cell containing the lesion on a 4 × 4 grid. The tables show accuracy for MedGemma1.5 before and after adding PureVision.</p>
+    <table class="table is-striped">
+      <caption>Visual question answering · Accuracy (%)</caption>
+      <thead><tr><th>Dataset</th><th>Grounding</th><th>Phenotypes</th></tr></thead>
+      <tbody>
+        <tr><td>LIDC-IDRI</td><td>11.50 → <strong>45.50</strong></td><td>10.50 → <strong>49.93</strong></td></tr>
+        <tr><td>CBIS-DDSM</td><td>24.00 → <strong>41.50</strong></td><td>10.00 → <strong>48.67</strong></td></tr>
+        <tr><td>3DReasonKnee</td><td>29.00 → <strong>43.00</strong></td><td>25.00 → <strong>50.00</strong></td></tr>
+      </tbody>
+    </table>
+    <table class="table is-striped">
+      <caption>Radiology report generation · Accuracy (%)</caption>
+      <thead><tr><th>Dataset</th><th>Grounding</th><th>Phenotypes</th></tr></thead>
+      <tbody>
+        <tr><td>LIDC-IDRI</td><td>13.50 → <strong>20.00</strong></td><td>19.38 → <strong>44.61</strong></td></tr>
+        <tr><td>CBIS-DDSM</td><td>10.00 → <strong>39.50</strong></td><td>12.19 → <strong>31.55</strong></td></tr>
+        <tr><td>3DReasonKnee</td><td>36.61 → <strong>50.27</strong></td><td>25.00 → <strong>37.77</strong></td></tr>
+      </tbody>
+    </table>
+    <h2>Case study</h2>
+    <figure>
+      <a href="assets/figure6.png"><img loading="lazy" src="assets/figure6.png" alt="A CT example from LIDC-IDRI with a lung nodule mask, embedding plots, selected patches and a generated report"></a>
+      <figcaption>In this LIDC-IDRI example, the selected patches overlap the annotated nodule. The report describes its location and appearance.</figcaption>
+    </figure>
+    <h2 id="BibTeX">Citation</h2>
+    <pre><code>@inproceedings{wang2027purevision,
+  title={Geometry-Supervised Visual Representation Learning for Multi-Phenotype Lesion Interpretation in Medical {VLMs}},
+  author={Wang, Hao and Zeng, Qiwei and Ye, Shuchang and Lin, Jinghao and Yang, Yuezhe and Peng, Yige and Kim, Jinman and Bi, Lei},
+  booktitle={International Conference on Learning Representations},
+  year={2027},
+  url={https://arxiv.org/abs/2610.10238}
+}</code></pre>
+  </section>
+</main>
+</body>
+</html>

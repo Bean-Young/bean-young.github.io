@@ -194,6 +194,22 @@
       "field": "Medical MLLM · Benchmark Auditing",
       "role": "paper",
       "pillarId": "cat-trust"
+    },
+    {
+      "id": "p-purevision",
+      "title": "Geometry-Supervised Visual Representation Learning for Multi-Phenotype Lesion Interpretation in Medical VLMs",
+      "shortLabel": "PureVision",
+      "scholarTitle": "Geometry-Supervised Visual Representation Learning for Multi-Phenotype Lesion Interpretation in Medical VLMs",
+      "year": 2027,
+      "venue": "ICLR",
+      "url": "https://arxiv.org/abs/2610.10238",
+      "projectUrl": "https://bean-young.github.io/purevision/",
+      "citations": 0,
+      "summary": "PureVision uses anatomical and phenotype relationships to locate lesions and describe their features in medical images.",
+      "summaryZh": "PureVision 利用解剖层级和表型之间的关系，帮助医学视觉语言模型定位病灶并描述其特征。",
+      "field": "Medical VLM · Lesion Interpretation",
+      "role": "paper",
+      "pillarId": "cat-diag"
     }
   ],
   "links": [
@@ -265,6 +281,11 @@
     {
       "source": "cat-trust",
       "target": "p-m3detect",
+      "type": "similar"
+    },
+    {
+      "source": "cat-diag",
+      "target": "p-purevision",
       "type": "similar"
     }
   ]

@@ -6,14 +6,14 @@ const wide: Record<string, Point> = {
   'hub-medical':[.42,.51], 'cat-3d':[.31,.27], 'cat-diag':[.29,.72],
   'cat-trust':[.59,.26], 'cat-general':[.74,.59],
   'proj-deeppet':[.20,.10], 'p-ultrags':[.123,.32], 'p-ahu':[.092,.55],
-  'p-emnet':[.12,.81], 'p-easylens':[.405,.865], 'p-m3detect':[.75,.15],
+  'p-purevision':[.25,.91], 'p-emnet':[.12,.81], 'p-easylens':[.405,.865], 'p-m3detect':[.75,.15],
   'p-vdect':[.58,.107], 'p-dard':[.885,.50], 'p-conductor':[.806,.875],
 };
 const tall: Record<string, Point> = {
   'hub-medical':[.48,.49], 'cat-3d':[.25,.26], 'cat-diag':[.23,.69],
   'cat-trust':[.68,.26], 'cat-general':[.74,.69],
   'proj-deeppet':[.36,.055], 'p-ultrags':[.12,.085], 'p-ahu':[.167,.455],
-  'p-emnet':[.14,.875], 'p-easylens':[.373,.90], 'p-m3detect':[.635,.06],
+  'p-purevision':[.43,.69], 'p-emnet':[.14,.875], 'p-easylens':[.373,.90], 'p-m3detect':[.635,.06],
   'p-vdect':[.844,.445], 'p-dard':[.866,.87], 'p-conductor':[.627,.895],
 };
 export function seedPosition(node:PaperNode, width:number, height:number):Point {
