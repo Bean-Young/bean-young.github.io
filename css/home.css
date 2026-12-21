@@ -114,3 +114,60 @@
   background-color: #fff;
   filter: url(#research-white);
 }
+
+#news .container {position:relative}
+#news .news-controls {position:absolute;right:0;top:-4px;display:flex;gap:8px}
+#news button {
+  background:white;border:1px solid #dae5f3;border-radius:50%;color:#245da9;
+  display:grid;place-items:center;width:36px;height:36px;cursor:pointer;
+}
+#news button:disabled {color:#a3b3c7;cursor:default}
+#news button:enabled:hover {background:#edf5ff}
+#news :focus-visible {outline:2px solid #3273dc;outline-offset:2px}
+#news .news-panel {
+  height:min(21rem,58vh);overflow-y:auto;scroll-padding:1rem;
+  border-radius:12px;background:#f6f9fe;padding:0 1.45rem;
+  scrollbar-color:#b5cbe8 transparent;scrollbar-width:thin;
+}
+#news .news-panel.has-more {mask-image:linear-gradient(black calc(100% - 34px),transparent)}
+#news ol {margin:0;list-style:none}
+#news li {
+  display:grid;grid-template-columns:7.2rem 1fr;align-items:baseline;
+  color:#26394f;line-height:1.6;padding:1rem 0;
+}
+#news li+li {border-top:1px solid #dfe9f5}
+#news time {color:#315c92;font-size:.94rem;font-weight:600;white-space:nowrap}
+#news p {text-wrap:pretty}
+#news .ranked-news {
+  display:grid;grid-template-columns:minmax(0,1fr) 10.85rem;
+  gap:.35rem 1rem;align-items:baseline;
+}
+#news .venue-info {
+  display:flex;align-items:center;justify-content:space-evenly;
+  width:10.85rem;line-height:1.8rem;border-radius:7px;
+  font-size:.82rem;font-variant-numeric:tabular-nums;
+  color:#214fa2;background:#e2edff;white-space:nowrap;
+}
+#news .venue-info.journal {color:#07695d;background:#d9f4eb}
+#news .venue-info a {color:inherit;font-weight:650}
+#news .journal a {display:flex;width:100%;align-items:center;justify-content:space-evenly}
+#news .venue-info i {width:1px;height:.9rem;background:currentColor;opacity:.28}
+@media(max-width:880px) {
+  #news .ranked-news {grid-template-columns:1fr}
+  #news .ranked-news+p {margin-top:1rem}
+}
+#news p+p {margin-top:.6rem}
+#news .emoji {font-size:1.04em;line-height:1;white-space:nowrap}
+#news strong {color:#1d324c;font-weight:650}
+#news a {color:#205fba;font-weight:550}
+#news a:hover {text-decoration:underline}
+@media(max-width:700px) {
+  #news .news-panel {padding:0 1rem;height:min(23rem,60vh)}
+  #news li {display:block;font-size:.94rem;padding:.9rem 0}
+  #news time {display:block;margin-bottom:.45rem;font-size:.85rem}
+
+}
+@media print {
+  #news .news-panel {height:auto;overflow:visible}
+  #news .news-controls {display:none}
+}
