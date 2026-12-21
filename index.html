@@ -640,78 +640,32 @@ layout: null
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
-    .partner-carousel {
-      position: relative;
-      margin: 1rem 0 2rem;
-    }
+.collab-roll{margin:2rem 0;text-align:left;container-type:inline-size}
+.collab-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.collab-head .title.is-4{margin:0}
+.collab-toggle{width:34px;height:34px;flex:none;display:grid;place-items:center;background:white;color:#416696;border:1px solid #dfe7f1;border-radius:50%;cursor:pointer}
+.collab-toggle:hover{background:#f1f6ff}
+.collab-toggle:before{content:"";box-sizing:content-box;width:4px;height:12px;border-inline:3px solid currentColor}
+.collab-toggle[data-paused=true]:before{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0;margin-left:3px}
+.collab-window{position:relative;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);padding-block:2px}
+.collab-lane{display:flex;overflow:hidden;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none}
+.collab-lane:active{cursor:grabbing}
+.collab-lane:focus-visible,.collab-toggle:focus-visible{outline:2px solid #3977c8;outline-offset:-2px}
+.collab-set{display:flex;flex:none;will-change:transform}
+.collab-logo{display:grid;place-items:center;width:120px;height:108px;flex:none}
+.collab-logo span{width:88px;height:88px;display:grid;place-items:center;overflow:hidden;transition:transform .2s ease}
+.collab-logo img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(var(--scale));pointer-events:none}
+.collab-logo.is-current span{transform:scale(1.09)}
+.collab-caption{height:2.8em;color:#304c71;text-align:center;font-weight:500;font-size:14px;line-height:1.4;display:grid;place-items:center;text-wrap:balance}
+@container(max-width:600px){
+ .collab-logo{width:92px;height:86px}.collab-logo span{width:68px;height:68px}
+ .collab-head .title.is-4{font-size:21px}
+ .collab-caption{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.collab-logo span{transition:none}}
+.collab-roll,.collab-window,.collab-logo,.collab-lane{background:#fff}
+.collab-logo img[src*="jlu.gif"],.collab-logo.jlu img{clip-path:circle(47% at center)}
 
-    .partner-carousel-viewport {
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-behavior: auto;
-      cursor: grab;
-      padding: 0.25rem 0.125rem 0.75rem;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .partner-carousel-viewport::-webkit-scrollbar {
-      display: none;
-    }
-
-    .partner-carousel-viewport.is-dragging {
-      cursor: grabbing;
-      scroll-behavior: auto;
-    }
-
-    .partner-carousel-track {
-      display: grid;
-      grid-auto-flow: column;
-      grid-template-rows: repeat(2, 104px);
-      grid-auto-columns: 104px;
-      gap: 1rem;
-      width: max-content;
-    }
-
-    .partner-logo-card {
-      width: 104px;
-      height: 104px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      border: 1px solid #f0f0f0;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      user-select: none;
-    }
-
-    .partner-logo-card img {
-      width: 86px;
-      height: 86px;
-      object-fit: contain;
-      display: block;
-      pointer-events: none;
-    }
-
-    @media (max-width: 768px) {
-      .partner-carousel-track {
-        grid-template-rows: repeat(2, 88px);
-        grid-auto-columns: 88px;
-        gap: 0.75rem;
-      }
-
-      .partner-logo-card {
-        width: 88px;
-        height: 88px;
-      }
-
-      .partner-logo-card img {
-        width: 72px;
-        height: 72px;
-      }
-    }
-    
     /* Education block styles */
     .education-block {
       margin-bottom: 2rem;
@@ -911,7 +865,6 @@ layout: null
     }
 
     .button:focus-visible,
-    .partner-carousel-viewport:focus-visible,
     .scroll-top:focus-visible {
       outline: 3px solid rgba(50, 115, 220, 0.3);
       outline-offset: 2px;
@@ -945,15 +898,6 @@ layout: null
         border-bottom-color: #bfdcff;
       }
 
-      .partner-logo-card {
-        transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-      }
-
-      .partner-logo-card:hover {
-        border-color: #bfdcff;
-        box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
-        transform: translateY(-2px);
-      }
     }
 
     .scroll-reveal {
@@ -2142,50 +2086,38 @@ layout: null
         <p><strong>English:</strong> Proficient in academic listening, speaking, reading, and writing</p>
         <p><strong>Japanese:</strong> A little bit, interest in learning</p>
 
-        <h3 class="title is-4">Collaboration Partners</h3>
-        <div class="partner-carousel" data-partner-carousel>
-          <div class="partner-carousel-viewport" data-partner-viewport tabindex="0">
-            <div class="partner-carousel-track">
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-01-anhui-university.png" loading="lazy" decoding="async" alt="Anhui University"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-02-sjtu.png" loading="lazy" decoding="async" alt="Shanghai Jiao Tong University"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-03-xinhua-hospital.png" loading="lazy" decoding="async" alt="Xinhua Hospital"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-04-anhui-jianzhu-university.png" loading="lazy" decoding="async" alt="Anhui Jianzhu University"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-05-aust.png" loading="lazy" decoding="async" alt="Anhui University of Science and Technology"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-06-ahu-ai.png" loading="lazy" decoding="async" alt="School of Artificial Intelligence, Anhui University"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-07-nankai-university.png" loading="lazy" decoding="async" alt="Nankai University"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-08-scut.png" loading="lazy" decoding="async" alt="South China University of Technology"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-09-guangzhou-first-hospital.png" loading="lazy" decoding="async" alt="Guangzhou First People's Hospital"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-10-ibsec.png" loading="lazy" decoding="async" alt="International Brain Science and Engineering Center, Anhui University"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-11-nftm-shanghai.png" loading="lazy" decoding="async" alt="National Facility for Translational Medicine (Shanghai)"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-12-wuhan-third-hospital.png" loading="lazy" decoding="async" alt="Wuhan Third Hospital"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-13-southeast-university.png" loading="lazy" decoding="async" alt="Southeast University"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-14-sir-run-run-shaw-hospital.png" loading="lazy" decoding="async" alt="Sir Run Run Shaw Hospital"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-15-sbiahua.png" loading="lazy" decoding="async" alt="Stony Brook Institute at Anhui University"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-16-first-hospital-aust.png" loading="lazy" decoding="async" alt="The First Hospital of Anhui University of Science and Technology"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-17-university-of-sydney.png" loading="lazy" decoding="async" alt="The University of Sydney"></div>
-              <div class="partner-logo-card"><img src="/document/collaborators/collab-18-university-of-alberta.png" loading="lazy" decoding="async" alt="University of Alberta"></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-01-anhui-university.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-02-sjtu.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-03-xinhua-hospital.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-04-anhui-jianzhu-university.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-05-aust.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-06-ahu-ai.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-07-nankai-university.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-08-scut.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-09-guangzhou-first-hospital.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-10-ibsec.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-11-nftm-shanghai.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-12-wuhan-third-hospital.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-13-southeast-university.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-14-sir-run-run-shaw-hospital.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-15-sbiahua.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-16-first-hospital-aust.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-17-university-of-sydney.png" loading="lazy" decoding="async" alt=""></div>
-              <div class="partner-logo-card" aria-hidden="true"><img src="/document/collaborators/collab-18-university-of-alberta.png" loading="lazy" decoding="async" alt=""></div>
-            </div>
+        <div class="collab-roll">
+          <div class="collab-head">
+            <h3 class="title is-4">Collaboration Partners</h3>
+            <button type="button" class="collab-toggle" data-play="Resume scrolling" data-stop="Pause scrolling"></button>
           </div>
+          <div class="collab-window">
+            <div class="collab-lane" tabindex="0" role="group" aria-label="Collaboration Partners 1" aria-keyshortcuts="ArrowLeft ArrowRight"><div class="collab-set" role="list">
+              <div class="collab-logo" role="listitem" style="--scale:1.04"><span><img src="/document/collaborators/collab-01-anhui-university.png" draggable="false" alt="Anhui University" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.04"><span><img src="/document/collaborators/collab-02-sjtu.png" draggable="false" alt="Shanghai Jiao Tong University" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.2"><span><img src="/document/collaborators/collab-17-university-of-sydney.png" draggable="false" alt="The University of Sydney" loading="lazy"></span></div>
+              <div class="collab-logo jlu" role="listitem" style="--scale:0.9"><span><img src="/document/collaborators/jlu.gif" draggable="false" alt="Jilin University" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:0.8"><span><img src="/document/collaborators/neu.png" draggable="false" alt="Northeastern University" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.04"><span><img src="/document/collaborators/collab-07-nankai-university.png" draggable="false" alt="Nankai University" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.04"><span><img src="/document/collaborators/collab-13-southeast-university.png" draggable="false" alt="Southeast University" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.04"><span><img src="/document/collaborators/collab-18-university-of-alberta.png" draggable="false" alt="University of Alberta" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.04"><span><img src="/document/collaborators/collab-04-anhui-jianzhu-university.png" draggable="false" alt="Anhui Jianzhu University" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.04"><span><img src="/document/collaborators/collab-05-aust.png" draggable="false" alt="Anhui University of Science and Technology" loading="lazy"></span></div>
+            </div></div>
+            <div class="collab-lane" tabindex="0" role="group" aria-label="Collaboration Partners 2" aria-keyshortcuts="ArrowLeft ArrowRight"><div class="collab-set" role="list">
+              <div class="collab-logo" role="listitem" style="--scale:1.04"><span><img src="/document/collaborators/collab-08-scut.png" draggable="false" alt="South China University of Technology" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.04"><span><img src="/document/collaborators/collab-03-xinhua-hospital.png" draggable="false" alt="Xinhua Hospital" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.76"><span><img src="/document/collaborators/zju.png" draggable="false" alt="Zhejiang University School of Medicine" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:0.98"><span><img src="/document/collaborators/collab-11-nftm-shanghai.png" draggable="false" alt="National Facility for Translational Medicine (Shanghai)" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.04"><span><img src="/document/collaborators/collab-09-guangzhou-first-hospital.png" draggable="false" alt="Guangzhou First People&#x27;s Hospital" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:0.94"><span><img src="/document/collaborators/utar.jpg" draggable="false" alt="Universiti Tunku Abdul Rahman" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.04"><span><img src="/document/collaborators/collab-16-first-hospital-aust.png" draggable="false" alt="The First Hospital of Anhui University of Science and Technology" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.32"><span><img src="/document/collaborators/collab-12-wuhan-third-hospital.png" draggable="false" alt="Wuhan Third Hospital" loading="lazy"></span></div>
+              <div class="collab-logo" role="listitem" style="--scale:1.15"><span><img src="/document/collaborators/collab-14-sir-run-run-shaw-hospital.png" draggable="false" alt="Sir Run Run Shaw Hospital" loading="lazy"></span></div>
+            </div></div>
+          </div><div class="collab-caption" aria-live="polite"></div>
         </div>
-        
+
         <h3 class="title is-4">Hobbies</h3>
         <p>I enjoy traveling and exploring new places. Traveling allows me to experience different cultures, meet new people, enjoy life, and gain fresh perspectives that often inspire my creative thinking.</p>
         
@@ -2353,7 +2285,7 @@ layout: null
       // Initialize display with limited items
       initializeLimitedDisplay();
       initializeAuthorExpanders();
-      initializePartnerCarousels();
+      initializeCollaborators();
     });
 
     function initializeAuthorExpanders() {
@@ -2686,90 +2618,99 @@ layout: null
       updateShowMoreButtonText();
     }
 
-    function initializePartnerCarousels() {
-      document.querySelectorAll('[data-partner-carousel]').forEach(carousel => {
-        const viewport = carousel.querySelector('[data-partner-viewport]');
-        const track = carousel.querySelector('.partner-carousel-track');
-        if (!viewport || !track) return;
-
-        let paused = false;
-        let dragging = false;
-        let visible = true;
-        let startX = 0;
-        let startScrollLeft = 0;
-        let currentScrollLeft = viewport.scrollLeft;
-        let lastFrameTime = null;
-        const pixelsPerSecond = 28;
-
-        const getLoopWidth = () => track.scrollWidth / 2;
-        const normalizeScroll = () => {
-          const loopWidth = getLoopWidth();
-          if (!loopWidth) return;
-          while (currentScrollLeft >= loopWidth) currentScrollLeft -= loopWidth;
-          while (currentScrollLeft < 0) currentScrollLeft += loopWidth;
-          viewport.scrollLeft = currentScrollLeft;
-        };
-
-        const animate = timestamp => {
-          if (lastFrameTime === null) lastFrameTime = timestamp;
-          const elapsedSeconds = Math.min((timestamp - lastFrameTime) / 1000, 0.05);
-          lastFrameTime = timestamp;
-
-          if (visible && !paused && !dragging) {
-            currentScrollLeft += pixelsPerSecond * elapsedSeconds;
-            normalizeScroll();
-          }
-          requestAnimationFrame(animate);
-        };
-
-        carousel.addEventListener('mouseenter', () => { paused = true; });
-        carousel.addEventListener('mouseleave', () => { paused = false; });
-        viewport.addEventListener('focusin', () => { paused = true; });
-        viewport.addEventListener('focusout', () => { paused = false; });
-
-        if ('IntersectionObserver' in window) {
-          new IntersectionObserver(entries => {
-            visible = entries.some(entry => entry.isIntersecting);
-            lastFrameTime = null;
-          }, { threshold: 0.05 }).observe(carousel);
-        }
-
-        viewport.addEventListener('pointerdown', event => {
-          dragging = true;
-          paused = true;
-          startX = event.clientX;
-          startScrollLeft = viewport.scrollLeft;
-          currentScrollLeft = viewport.scrollLeft;
-          viewport.classList.add('is-dragging');
-          viewport.setPointerCapture(event.pointerId);
-        });
-
-        viewport.addEventListener('pointermove', event => {
-          if (!dragging) return;
-          currentScrollLeft = startScrollLeft - (event.clientX - startX);
-          normalizeScroll();
-        });
-
-        const stopDragging = event => {
-          if (!dragging) return;
-          dragging = false;
-          paused = false;
-          viewport.classList.remove('is-dragging');
-          if (viewport.hasPointerCapture(event.pointerId)) {
-            viewport.releasePointerCapture(event.pointerId);
-          }
-          normalizeScroll();
-        };
-
-        viewport.addEventListener('pointerup', stopDragging);
-        viewport.addEventListener('pointercancel', stopDragging);
-        viewport.addEventListener('scroll', () => {
-          if (dragging) return;
-          currentScrollLeft = viewport.scrollLeft;
-        });
-        requestAnimationFrame(animate);
+    function initializeCollaborators() {
+      const root = document.querySelector('.collab-roll');
+      if (!root) return;
+      const toggle = root.querySelector('.collab-toggle');
+      const band = root.querySelector('.collab-window');
+      const caption = root.querySelector('.collab-caption');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let paused = reduced.matches, hover = false, visible = false, drag, timer, previous, frame;
+      const lanes = [...band.querySelectorAll('.collab-lane')].map((lane, i) => {
+        const set = lane.firstElementChild;
+        const duplicate = set.cloneNode(true);
+        duplicate.setAttribute('aria-hidden', 'true');
+        lane.append(duplicate);
+        return {lane, set, duplicate, direction: i ? 1 : -1, x: i ? -70 : -10};
       });
+      function paint(row) {
+        const width = row.set.offsetWidth;
+        if (!width) return;
+        row.x = ((row.x % width) + width) % width - width;
+        row.set.style.transform = row.duplicate.style.transform = 'translate3d('+row.x+'px,0,0)';
+      }
+      function move(time) {
+        const dt = Math.min(50,time-previous);
+        previous = time;
+        for (const row of lanes) {
+          row.x += row.direction * dt * .024;
+          paint(row);
+        }
+        frame = requestAnimationFrame(move);
+      }
+      function refresh() {
+        cancelAnimationFrame(frame);
+        toggle.dataset.paused = paused;
+        const label = paused ? toggle.dataset.play : toggle.dataset.stop;
+        toggle.setAttribute('aria-label',label);
+        toggle.title = label;
+        if (paused || hover || drag || !visible || document.hidden || band.contains(document.activeElement)) return;
+        previous = performance.now();
+        frame = requestAnimationFrame(move);
+      }
+      function identify(icon) {
+        band.querySelector('.is-current')?.classList.remove('is-current');
+        icon?.classList.add('is-current');
+        caption.textContent = icon?.querySelector('img')?.alt || '';
+      }
+      toggle.onclick=()=>{paused=!paused;refresh()};
+      band.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;refresh()}};
+      band.onpointerleave=()=>{hover=false;identify(null);refresh()};
+      band.onpointerover=e=>{if(!drag && (hover || e.pointerType==='touch'))identify(e.target.closest('.collab-logo'))};
+      band.onfocusin=refresh;
+      band.onfocusout=()=>{identify(null);requestAnimationFrame(refresh)};
+      for (const row of lanes) {
+        const lane = row.lane;
+        lane.onpointerdown=e=>{
+          if(!e.isPrimary||e.button!==0)return;
+          e.preventDefault();
+          clearTimeout(timer);
+          drag={id:e.pointerId,x:e.clientX};
+          lane.setPointerCapture(e.pointerId);
+          identify(e.target.closest('.collab-logo'));
+          refresh();
+        };
+        lane.onpointermove=e=>{
+          if(!drag&&e.pointerType==='mouse'){hover=true;identify(e.target.closest('.collab-logo'));refresh();return}
+          if(drag?.id!==e.pointerId)return;
+          row.x+=e.clientX-drag.x;
+          drag.x=e.clientX;
+          paint(row);
+          identify(document.elementFromPoint(e.clientX,e.clientY)?.closest('.collab-logo'));
+        };
+        lane.onlostpointercapture=e=>{
+          if(drag?.id!==e.pointerId)return;
+          drag=null;
+          if(e.pointerType==='mouse'){if(!hover)identify(null);refresh();}
+          else timer=setTimeout(()=>{identify(null);refresh()},1800);
+        };
+        lane.onkeydown=e=>{
+          if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+          e.preventDefault();
+          row.x+=(e.key==='ArrowLeft'?1:-1)*row.set.firstElementChild.offsetWidth;
+          paint(row);
+          const center=lane.getBoundingClientRect().left+lane.clientWidth/2;
+          const distance=el=>Math.abs(el.getBoundingClientRect().left+el.offsetWidth/2-center);
+          identify([...lane.querySelectorAll('.collab-logo')].sort((a,b)=>distance(a)-distance(b))[0]);
+        };
+        new ResizeObserver(()=>paint(row)).observe(lane);
+      }
+      reduced.onchange=()=>{paused=reduced.matches;refresh()};
+      document.addEventListener('visibilitychange',refresh);
+      new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(root);
+      refresh();
     }
+
   </script>
 
   <script>
@@ -3835,16 +3776,7 @@ layout: null
         });
       }
 
-      document.querySelectorAll('[data-partner-viewport]').forEach(viewport => {
-        viewport.addEventListener('keydown', function(event) {
-          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-          event.preventDefault();
-          viewport.scrollBy({
-            left: event.key === 'ArrowRight' ? 160 : -160,
-            behavior: 'smooth'
-          });
-        });
-      });
+
 
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const researchVideos = document.querySelectorAll('[data-lazy-video]');
